@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY ../requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY .. .
+# Lab-only simulated honeypot process; isolated network only (see docker-compose.yml)
+CMD ["python", "-m", "honeypot.controller"]

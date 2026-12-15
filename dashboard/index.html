@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adaptive Cyber Defense — Federated Node Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<style>
+  :root{
+    --void:#0A0E12;
+    --panel:#111820;
+    --panel-2:#0D1319;
+    --line:#212B34;
+    --line-soft:#1A232B;
+    --text:#E7ECEF;
+    --muted:#8493A0;
+    --dim:#57646F;
+    --signal:#5EEAD4;
+    --signal-dim:#1F6E63;
+    --amber:#F2A93B;
+    --red:#EF5B5B;
+    --green:#3FD68A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--void);color:var(--text);}
+  body{
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(94,234,212,0.05), transparent 45%),
+      radial-gradient(circle at 100% 30%, rgba(94,234,212,0.03), transparent 40%);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .disp{font-family:'Space Grotesk',sans-serif;}
+  ::selection{background:var(--signal-dim);color:var(--text);}
+  #root{min-height:100vh;}
+
+  .scanline{
+    position:relative;
+  }
+  .bracket{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .bracket::before,.bracket::after{
+    content:"";
+    position:absolute;
+    width:9px;height:9px;
+    border-color:var(--signal);
+    opacity:.55;
+  }
+  .bracket::before{top:-1px;left:-1px;border-top:2px solid var(--signal);border-left:2px solid var(--signal);}
+  .bracket::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--signal);border-right:2px solid var(--signal);}
+
+  .pulse-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 0 rgba(63,214,138,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,214,138,0.45);}
+    70%{box-shadow:0 0 0 8px rgba(63,214,138,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,214,138,0);}
+  }
+
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-track{background:var(--panel-2);}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse-dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script id="dashboard-data" type="application/json">{"generated_at": "2026-12-15T00:39:38.262416+00:00", "seed": 42, "dataset_summary": {"total_records": 16000, "class_distribution": {"BENIGN": 8800, "DOS": 2880, "PROBE": 2240, "BRUTE_FORCE": 1280, "WEB_ATTACK": 800}, "dataset": "synthetic", "provenance": "SYNTHETIC (generated, not real traffic)"}, "clients": {"enterprise-A": {"n_train": 704, "n_val": 150, "n_test": 151, "class_distribution": {"BRUTE_FORCE": 500, "BENIGN": 300, "WEB_ATTACK": 67, "PROBE": 67, "DOS": 67}, "status": "SUBMITTED", "n_enriched": 4}, "enterprise-B": {"n_train": 700, "n_val": 150, "n_test": 151, "class_distribution": {"WEB_ATTACK": 500, "BENIGN": 300, "DOS": 67, "PROBE": 67, "BRUTE_FORCE": 67}, "status": "SUBMITTED", "n_enriched": 0}, "enterprise-C": {"n_train": 700, "n_val": 150, "n_test": 150, "class_distribution": {"BENIGN": 300, "DOS": 250, "PROBE": 250, "BRUTE_FORCE": 100, "WEB_ATTACK": 100}, "status": "SUBMITTED", "n_enriched": 0}}, "baseline_centralized_metrics": {"accuracy": 1.0, "precision": 1.0, "recall": 1.0, "f1": 1.0}, "federated_round_history": [{"round_id": 1, "participants": ["enterprise-A", "enterprise-B", "enterprise-C"], "model_version": 2, "global_val_accuracy": 0.9266666666666666, "client_val_acc": {"enterprise-A": 0.8533333333333334, "enterprise-B": 0.8133333333333334, "enterprise-C": 0.8733333333333333}}, {"round_id": 2, "participants": ["enterprise-A", "enterprise-B", "enterprise-C"], "model_version": 3, "global_val_accuracy": 1.0, "client_val_acc": {"enterprise-A": 1.0, "enterprise-B": 0.9933333333333333, "enterprise-C": 1.0}}, {"round_id": 3, "participants": ["enterprise-A", "enterprise-B", "enterprise-C"], "model_version": 4, "global_val_accuracy": 1.0, "client_val_acc": {"enterprise-A": 1.0, "enterprise-B": 1.0, "enterprise-C": 1.0}}, {"round_id": 4, "participants": ["enterprise-A", "enterprise-B", "enterprise-C"], "model_version": 5, "global_val_accuracy": 1.0, "client_val_acc": {"enterprise-A": 1.0, "enterprise-B": 1.0, "enterprise-C": 1.0}}, {"round_id": 5, "participants": ["enterprise-A", "enterprise-B", "enterprise-C"], "model_version": 6, "global_val_accuracy": 1.0, "client_val_acc": {"enterprise-A": 1.0, "enterprise-B": 1.0, "enterprise-C": 1.0}}, {"round_id": 6, "participants": ["enterprise-A", "enterprise-B", "enterprise-C"], "model_version": 7, "global_val_accuracy": 1.0, "client_val_acc": {"enterprise-A": 1.0, "enterprise-B": 1.0, "enterprise-C": 1.0}}], "pre_enrichment_client_test_metrics": {"enterprise-A": {"accuracy": 0.9933774834437086, "precision": 0.9956521739130434, "recall": 0.9800000000000001, "f1": 0.9872758820127242, "confusion_matrix": [[45, 0, 0, 0, 0], [0, 10, 0, 0, 0], [1, 0, 9, 0, 0], [0, 0, 0, 76, 0], [0, 0, 0, 0, 10]]}, "enterprise-B": {"accuracy": 1.0, "precision": 1.0, "recall": 1.0, "f1": 1.0, "confusion_matrix": [[45, 0, 0, 0, 0], [0, 10, 0, 0, 0], [0, 0, 10, 0, 0], [0, 0, 0, 10, 0], [0, 0, 0, 0, 76]]}, "enterprise-C": {"accuracy": 1.0, "precision": 1.0, "recall": 1.0, "f1": 1.0, "confusion_matrix": [[45, 0, 0, 0, 0], [0, 38, 0, 0, 0], [0, 0, 37, 0, 0], [0, 0, 0, 15, 0], [0, 0, 0, 0, 15]]}}, "post_enrichment_client_test_metrics": {"enterprise-A": {"accuracy": 0.9933774834437086, "precision": 0.9956521739130434, "recall": 0.9800000000000001, "f1": 0.9872758820127242, "confusion_matrix": [[45, 0, 0, 0, 0], [0, 10, 0, 0, 0], [1, 0, 9, 0, 0], [0, 0, 0, 76, 0], [0, 0, 0, 0, 10]]}, "enterprise-B": {"accuracy": 1.0, "precision": 1.0, "recall": 1.0, "f1": 1.0, "confusion_matrix": [[45, 0, 0, 0, 0], [0, 10, 0, 0, 0], [0, 0, 10, 0, 0], [0, 0, 0, 10, 0], [0, 0, 0, 0, 76]]}, "enterprise-C": {"accuracy": 1.0, "precision": 1.0, "recall": 1.0, "f1": 1.0, "confusion_matrix": [[45, 0, 0, 0, 0], [0, 38, 0, 0, 0], [0, 0, 37, 0, 0], [0, 0, 0, 15, 0], [0, 0, 0, 0, 15]]}}, "replayed_events": [{"event_id": "evt-5e6083ef", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.579544+00:00", "source_indicator": "198.51.100.23", "prediction": "BRUTE_FORCE", "confidence": 0.999, "risk_score": 0.58, "risk_level": "MEDIUM", "risk_factors": {"model_confidence": 0.999, "event_frequency": 0.1, "attack_severity": 0.7, "honeypot_evidence": 0.0, "weights": {"confidence": 0.35, "frequency": 0.2, "severity": 0.3, "honeypot_evidence": 0.15}, "contributions": {"confidence": 0.3498, "frequency": 0.02, "severity": 0.21, "honeypot_evidence": 0.0}, "raw_total": 0.5798, "risk_score": 0.5798, "risk_level": "MEDIUM", "thresholds": {"medium": 0.35, "high": 0.6}, "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.020, severity=0.210, honeypot_evidence=0.000; total 0.580 => MEDIUM [MEDIUM>=0.35, HIGH>=0.6]"}, "honeypot_action": "PREPARE"}, {"event_id": "evt-44b50694", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.581340+00:00", "source_indicator": "198.51.100.23", "prediction": "BRUTE_FORCE", "confidence": 1.0, "risk_score": 0.6, "risk_level": "MEDIUM", "risk_factors": {"model_confidence": 1.0, "event_frequency": 0.2, "attack_severity": 0.7, "honeypot_evidence": 0.0, "weights": {"confidence": 0.35, "frequency": 0.2, "severity": 0.3, "honeypot_evidence": 0.15}, "contributions": {"confidence": 0.35, "frequency": 0.04, "severity": 0.21, "honeypot_evidence": 0.0}, "raw_total": 0.6, "risk_score": 0.6, "risk_level": "MEDIUM", "thresholds": {"medium": 0.35, "high": 0.6}, "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.040, severity=0.210, honeypot_evidence=0.000; total 0.600 => MEDIUM [MEDIUM>=0.35, HIGH>=0.6]"}, "honeypot_action": "PREPARE"}, {"event_id": "evt-d1427da2", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.582980+00:00", "source_indicator": "198.51.100.23", "prediction": "BRUTE_FORCE", "confidence": 1.0, "risk_score": 0.62, "risk_level": "HIGH", "risk_factors": {"model_confidence": 1.0, "event_frequency": 0.3, "attack_severity": 0.7, "honeypot_evidence": 0.0, "weights": {"confidence": 0.35, "frequency": 0.2, "severity": 0.3, "honeypot_evidence": 0.15}, "contributions": {"confidence": 0.35, "frequency": 0.06, "severity": 0.21, "honeypot_evidence": 0.0}, "raw_total": 0.62, "risk_score": 0.62, "risk_level": "HIGH", "thresholds": {"medium": 0.35, "high": 0.6}, "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.060, severity=0.210, honeypot_evidence=0.000; total 0.620 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"}, "honeypot_action": "ACTIVATE"}, {"event_id": "evt-27aaecdd", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.584772+00:00", "source_indicator": "198.51.100.23", "prediction": "BRUTE_FORCE", "confidence": 1.0, "risk_score": 0.79, "risk_level": "HIGH", "risk_factors": {"model_confidence": 1.0, "event_frequency": 0.4, "attack_severity": 0.7, "honeypot_evidence": 1.0, "weights": {"confidence": 0.35, "frequency": 0.2, "severity": 0.3, "honeypot_evidence": 0.15}, "contributions": {"confidence": 0.35, "frequency": 0.08, "severity": 0.21, "honeypot_evidence": 0.15}, "raw_total": 0.79, "risk_score": 0.79, "risk_level": "HIGH", "thresholds": {"medium": 0.35, "high": 0.6}, "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.080, severity=0.210, honeypot_evidence=0.150; total 0.790 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"}, "honeypot_action": "ACTIVATE"}, {"event_id": "evt-348bcc23", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.586536+00:00", "source_indicator": "198.51.100.23", "prediction": "BRUTE_FORCE", "confidence": 1.0, "risk_score": 0.81, "risk_level": "HIGH", "risk_factors": {"model_confidence": 1.0, "event_frequency": 0.5, "attack_severity": 0.7, "honeypot_evidence": 1.0, "weights": {"confidence": 0.35, "frequency": 0.2, "severity": 0.3, "honeypot_evidence": 0.15}, "contributions": {"confidence": 0.35, "frequency": 0.1, "severity": 0.21, "honeypot_evidence": 0.15}, "raw_total": 0.81, "risk_score": 0.81, "risk_level": "HIGH", "thresholds": {"medium": 0.35, "high": 0.6}, "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.100, severity=0.210, honeypot_evidence=0.150; total 0.810 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"}, "honeypot_action": "ROTATE"}, {"event_id": "evt-7d5d9aa9", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.588332+00:00", "source_indicator": "198.51.100.23", "prediction": "BRUTE_FORCE", "confidence": 1.0, "risk_score": 0.83, "risk_level": "HIGH", "risk_factors": {"model_confidence": 1.0, "event_frequency": 0.6, "attack_severity": 0.7, "honeypot_evidence": 1.0, "weights": {"confidence": 0.35, "frequency": 0.2, "severity": 0.3, "honeypot_evidence": 0.15}, "contributions": {"confidence": 0.35, "frequency": 0.12, "severity": 0.21, "honeypot_evidence": 0.15}, "raw_total": 0.83, "risk_score": 0.83, "risk_level": "HIGH", "thresholds": {"medium": 0.35, "high": 0.6}, "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.120, severity=0.210, honeypot_evidence=0.150; total 0.830 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"}, "honeypot_action": "ROTATE"}], "honeypots": [{"honeypot_id": "hp-48d83241", "client_id": "enterprise-A", "profile": "SSH_DECOY", "service": "SSH", "port": 2236, "banner": "OpenSSH_8.2p1 Ubuntu-4", "state": "ACTIVE", "created_at": "2026-12-15T00:39:36.579598+00:00", "updated_at": "2026-12-15T00:39:36.588383+00:00", "event_count": 4, "rotation_count": 2, "simulated": true}], "honeypot_telemetry": [{"event_id": "ev-6b736011", "honeypot_id": "hp-48d83241", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.583067+00:00", "source_indicator": "198.51.100.23", "targeted_service": "SSH", "profile": "SSH_DECOY", "attack_category": "BRUTE_FORCE", "event_type": "BRUTE_FORCE_INTERACTION", "severity": "HIGH", "risk_score": 0.62, "risk_level": "HIGH", "session_stats": {"commands_observed": 2, "duration_seconds": 41.25, "bytes_exchanged": 4667, "login_attempts": 45, "distinct_usernames": 2}, "observation_type": "SIMULATED_INTERACTION", "flow_origin": "DATASET_REPLAY", "security_event_id": "evt-d1427da2", "flow_features": {"flow_duration": -1.764554244157438, "fwd_packets": 0.9776387325404385, "bwd_packets": 0.9797277320984852, "fwd_bytes": -1.4435767428722108, "bwd_bytes": -0.7011917171930583, "packet_rate": 0.1875978440140888, "byte_rate": 0.5778383067353441, "avg_packet_size": -0.5922282589575928, "syn_count": 0.5756492661759172, "rst_count": -1.0368458507522718, "fin_count": 2.442732484115239, "unique_dst_ports": 2.0, "port_entropy": -0.5897633683194154, "protocol_tcp": 1.0, "protocol_udp": 0.0, "error_rate": -1.7498780197855646, "iat_mean": -3.409447731045007, "iat_std": 0.9078166532157247, "conn_repeat_count": 8.340080636738865, "payload_entropy": 1.4694229404352153}, "context": {"confidence": 0.999999929301011, "risk_level": "HIGH"}}, {"event_id": "ev-ec901b12", "honeypot_id": "hp-48d83241", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.584828+00:00", "source_indicator": "198.51.100.23", "targeted_service": "SSH", "profile": "SSH_DECOY", "attack_category": "BRUTE_FORCE", "event_type": "BRUTE_FORCE_INTERACTION", "severity": "HIGH", "risk_score": 0.79, "risk_level": "HIGH", "session_stats": {"commands_observed": 1, "duration_seconds": 34.55, "bytes_exchanged": 4664, "login_attempts": 10, "distinct_usernames": 7}, "observation_type": "SIMULATED_INTERACTION", "flow_origin": "DATASET_REPLAY", "security_event_id": "evt-27aaecdd", "flow_features": {"flow_duration": -0.3581032793734766, "fwd_packets": 0.6289185785385318, "bwd_packets": -1.210998767053932, "fwd_bytes": 0.44504552712145823, "bwd_bytes": -1.7851062210713056, "packet_rate": -0.7158618904594625, "byte_rate": 0.2881595173176355, "avg_packet_size": 0.6334229030989729, "syn_count": 0.7372923539704223, "rst_count": 0.24194375154340356, "fin_count": 3.5902896153630017, "unique_dst_ports": 1.0, "port_entropy": -1.9878103321296767, "protocol_tcp": 0.0, "protocol_udp": 1.0, "error_rate": 1.0826576279175681, "iat_mean": -3.807573453177599, "iat_std": 0.08249462352928386, "conn_repeat_count": 6.993886701178723, "payload_entropy": -0.14568588577467198}, "context": {"confidence": 0.9999999729081753, "risk_level": "HIGH"}}, {"event_id": "ev-08cba514", "honeypot_id": "hp-48d83241", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.586601+00:00", "source_indicator": "198.51.100.23", "targeted_service": "TELNET", "profile": "TELNET_DECOY", "attack_category": "BRUTE_FORCE", "event_type": "BRUTE_FORCE_INTERACTION", "severity": "HIGH", "risk_score": 0.81, "risk_level": "HIGH", "session_stats": {"commands_observed": 7, "duration_seconds": 21.73, "bytes_exchanged": 1473, "login_attempts": 19, "distinct_usernames": 8}, "observation_type": "SIMULATED_INTERACTION", "flow_origin": "DATASET_REPLAY", "security_event_id": "evt-348bcc23", "flow_features": {"flow_duration": 0.17069620435962668, "fwd_packets": -0.8859759088292477, "bwd_packets": -1.6008873707695135, "fwd_bytes": -3.0356620662581486, "bwd_bytes": 0.7445323725245515, "packet_rate": 0.9525087446729903, "byte_rate": -0.06843601620150451, "avg_packet_size": -0.6028636179065568, "syn_count": -0.5590814761898499, "rst_count": 0.0955523776612732, "fin_count": 1.7233894100272333, "unique_dst_ports": 2.0, "port_entropy": 0.681254040680724, "protocol_tcp": 1.0, "protocol_udp": 0.0, "error_rate": -1.257784993815493, "iat_mean": -1.6204376991084952, "iat_std": -1.1777432782631194, "conn_repeat_count": 8.450145754454564, "payload_entropy": 0.7478748285090775}, "context": {"confidence": 0.9998690123543813, "risk_level": "HIGH"}}, {"event_id": "ev-37c40aa1", "honeypot_id": "hp-48d83241", "client_id": "enterprise-A", "timestamp": "2026-12-15T00:39:36.588394+00:00", "source_indicator": "198.51.100.23", "targeted_service": "SSH", "profile": "SSH_DECOY", "attack_category": "BRUTE_FORCE", "event_type": "BRUTE_FORCE_INTERACTION", "severity": "HIGH", "risk_score": 0.83, "risk_level": "HIGH", "session_stats": {"commands_observed": 5, "duration_seconds": 48.81, "bytes_exchanged": 3963, "login_attempts": 53, "distinct_usernames": 6}, "observation_type": "SIMULATED_INTERACTION", "flow_origin": "DATASET_REPLAY", "security_event_id": "evt-7d5d9aa9", "flow_features": {"flow_duration": -0.6198684291033943, "fwd_packets": 0.098415278128088, "bwd_packets": -0.45514296553453226, "fwd_bytes": 0.12269750814106335, "bwd_bytes": 1.7188953291213822, "packet_rate": 0.8639234181854558, "byte_rate": -2.846804876373105, "avg_packet_size": 1.0734299490042014, "syn_count": -0.7686476533416219, "rst_count": 0.34215196044842916, "fin_count": 2.283404141952314, "unique_dst_ports": 1.0, "port_entropy": -0.21171249148796953, "protocol_tcp": 0.0, "protocol_udp": 1.0, "error_rate": -1.059472189988983, "iat_mean": -2.9290235656610286, "iat_std": -1.2642865373231613, "conn_repeat_count": 8.570383883362041, "payload_entropy": -0.13033592249851242}, "context": {"confidence": 0.9999931933205566, "risk_level": "HIGH"}}], "alerts": [{"alert_id": "alrt-8d00d13c", "event_id": "evt-d1427da2", "client_id": "enterprise-A", "level": "HIGH", "severity": "MEDIUM", "status": "OPEN", "timestamp": "2026-12-15T00:39:36.583093+00:00", "updated_at": "2026-12-15T00:39:36.583093+00:00", "source_indicator": "198.51.100.23", "attack_category": "BRUTE_FORCE", "data_origin": "DATASET_REPLAY", "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.62)", "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.060, severity=0.210, honeypot_evidence=0.000; total 0.620 => HIGH [MEDIUM>=0.35, HIGH>=0.6]", "history": [{"status": "OPEN", "timestamp": "2026-12-15T00:39:36.583093+00:00", "actor": "system"}]}, {"alert_id": "alrt-e31d846e", "event_id": "evt-27aaecdd", "client_id": "enterprise-A", "level": "HIGH", "severity": "MEDIUM", "status": "OPEN", "timestamp": "2026-12-15T00:39:36.584855+00:00", "updated_at": "2026-12-15T00:39:36.584855+00:00", "source_indicator": "198.51.100.23", "attack_category": "BRUTE_FORCE", "data_origin": "DATASET_REPLAY", "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.79)", "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.080, severity=0.210, honeypot_evidence=0.150; total 0.790 => HIGH [MEDIUM>=0.35, HIGH>=0.6]", "history": [{"status": "OPEN", "timestamp": "2026-12-15T00:39:36.584855+00:00", "actor": "system"}]}, {"alert_id": "alrt-75366185", "event_id": "evt-348bcc23", "client_id": "enterprise-A", "level": "HIGH", "severity": "MEDIUM", "status": "OPEN", "timestamp": "2026-12-15T00:39:36.586613+00:00", "updated_at": "2026-12-15T00:39:36.586613+00:00", "source_indicator": "198.51.100.23", "attack_category": "BRUTE_FORCE", "data_origin": "DATASET_REPLAY", "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.81)", "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.100, severity=0.210, honeypot_evidence=0.150; total 0.810 => HIGH [MEDIUM>=0.35, HIGH>=0.6]", "history": [{"status": "OPEN", "timestamp": "2026-12-15T00:39:36.586613+00:00", "actor": "system"}]}, {"alert_id": "alrt-eeb5c076", "event_id": "evt-7d5d9aa9", "client_id": "enterprise-A", "level": "HIGH", "severity": "MEDIUM", "status": "OPEN", "timestamp": "2026-12-15T00:39:36.588407+00:00", "updated_at": "2026-12-15T00:39:36.588407+00:00", "source_indicator": "198.51.100.23", "attack_category": "BRUTE_FORCE", "data_origin": "DATASET_REPLAY", "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.83)", "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.120, severity=0.210, honeypot_evidence=0.150; total 0.830 => HIGH [MEDIUM>=0.35, HIGH>=0.6]", "history": [{"status": "OPEN", "timestamp": "2026-12-15T00:39:36.588407+00:00", "actor": "system"}]}], "attack_classes": ["BENIGN", "DOS", "PROBE", "BRUTE_FORCE", "WEB_ATTACK"], "enrichment_status": "ENRICHED 700 -> 704 (enterprise-A); ledger=4 accepted/0 rejected", "audit_log_tail": [{"timestamp": "2026-12-15T00:39:36.204484+00:00", "actor": "MODEL_REGISTRY", "action": "INIT_GLOBAL_MODEL", "metadata": {"version": 1, "privacy": "off"}}, {"timestamp": "2026-12-15T00:39:36.227208+00:00", "actor": "enterprise-A", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 1, "sample_count": 700, "status": "VALID", "update_norm": 2.8035, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.247000+00:00", "actor": "enterprise-B", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 1, "sample_count": 700, "status": "VALID", "update_norm": 2.7649, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.267625+00:00", "actor": "enterprise-C", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 1, "sample_count": 700, "status": "VALID", "update_norm": 2.7283, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.279707+00:00", "actor": "SERVER", "action": "PUBLISH_GLOBAL_MODEL", "metadata": {"round": 1, "version": 2, "weights_sum": 1.0}}, {"timestamp": "2026-12-15T00:39:36.299079+00:00", "actor": "enterprise-A", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 2, "sample_count": 700, "status": "VALID", "update_norm": 2.4845, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.318515+00:00", "actor": "enterprise-B", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 2, "sample_count": 700, "status": "VALID", "update_norm": 2.6413, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.338000+00:00", "actor": "enterprise-C", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 2, "sample_count": 700, "status": "VALID", "update_norm": 2.6867, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.349869+00:00", "actor": "SERVER", "action": "PUBLISH_GLOBAL_MODEL", "metadata": {"round": 2, "version": 3, "weights_sum": 1.0}}, {"timestamp": "2026-12-15T00:39:36.369416+00:00", "actor": "enterprise-A", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 3, "sample_count": 700, "status": "VALID", "update_norm": 1.7387, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.388940+00:00", "actor": "enterprise-B", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 3, "sample_count": 700, "status": "VALID", "update_norm": 1.9867, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.408318+00:00", "actor": "enterprise-C", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 3, "sample_count": 700, "status": "VALID", "update_norm": 1.8691, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.420021+00:00", "actor": "SERVER", "action": "PUBLISH_GLOBAL_MODEL", "metadata": {"round": 3, "version": 4, "weights_sum": 1.0}}, {"timestamp": "2026-12-15T00:39:36.439259+00:00", "actor": "enterprise-A", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 4, "sample_count": 700, "status": "VALID", "update_norm": 1.3255, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.458183+00:00", "actor": "enterprise-B", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 4, "sample_count": 700, "status": "VALID", "update_norm": 1.6334, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.478302+00:00", "actor": "enterprise-C", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 4, "sample_count": 700, "status": "VALID", "update_norm": 1.4341, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.493311+00:00", "actor": "SERVER", "action": "PUBLISH_GLOBAL_MODEL", "metadata": {"round": 4, "version": 5, "weights_sum": 1.0}}, {"timestamp": "2026-12-15T00:39:36.515799+00:00", "actor": "enterprise-A", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 5, "sample_count": 700, "status": "VALID", "update_norm": 1.2585, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.539232+00:00", "actor": "enterprise-B", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 5, "sample_count": 700, "status": "VALID", "update_norm": 1.4758, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.562857+00:00", "actor": "enterprise-C", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 5, "sample_count": 700, "status": "VALID", "update_norm": 1.457, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.576833+00:00", "actor": "SERVER", "action": "PUBLISH_GLOBAL_MODEL", "metadata": {"round": 5, "version": 6, "weights_sum": 1.0}}, {"timestamp": "2026-12-15T00:39:36.651558+00:00", "actor": "enterprise-A", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 6, "sample_count": 704, "status": "VALID", "update_norm": 1.0479, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.671879+00:00", "actor": "enterprise-B", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 6, "sample_count": 700, "status": "VALID", "update_norm": 1.2056, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.692137+00:00", "actor": "enterprise-C", "action": "SUBMIT_MODEL_UPDATE", "metadata": {"round": 6, "sample_count": 700, "status": "VALID", "update_norm": 1.1465, "clipped": false, "payload_bytes": 10280, "raw_records_transmitted": 0}}, {"timestamp": "2026-12-15T00:39:36.704275+00:00", "actor": "SERVER", "action": "PUBLISH_GLOBAL_MODEL", "metadata": {"round": 6, "version": 7, "weights_sum": 1.0}}]}</script>
+
+<script type="text/babel" data-presets="react">
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+const { useState, useMemo } = React;
+
+const RISK_COLOR = { LOW: 'var(--green)', MEDIUM: 'var(--amber)', HIGH: 'var(--red)', CRITICAL: 'var(--red)' };
+const ACTION_COLOR = { MONITOR: 'var(--dim)', PREPARE: 'var(--amber)', ACTIVATE: 'var(--red)', ROTATE: 'var(--signal)' };
+const CLASS_COLOR = {
+  BENIGN: '#3FD68A', DOS: '#EF5B5B', PROBE: '#F2A93B',
+  BRUTE_FORCE: '#C084FC', WEB_ATTACK: '#5EEAD4',
+};
+
+function pct(x, digits=1){ return x===null||x===undefined ? '—' : (x*100).toFixed(digits)+'%'; }
+function fmtTime(ts){
+  try{ const d=new Date(ts); return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+  catch(e){ return ts; }
+}
+
+function SectionLabel({children, tag}){
+  return (
+    <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:14}}>
+      <h2 className="disp" style={{fontSize:15,fontWeight:600,letterSpacing:'0.02em',color:'var(--text)',margin:0}}>
+        {children}
+      </h2>
+      {tag && <span className="mono" style={{fontSize:10.5,color:'var(--dim)'}}>{tag}</span>}
+    </div>
+  );
+}
+
+function Panel({children, style, bracket=true}){
+  return (
+    <div className={bracket ? "bracket" : ""} style={{borderRadius:3, padding:'20px 22px', ...style}}>
+      {children}
+    </div>
+  );
+}
+
+function RiskBadge({level}){
+  const c = RISK_COLOR[level] || 'var(--dim)';
+  return (
+    <span className="mono" style={{
+      fontSize:10.5, padding:'2px 7px', borderRadius:2, border:`1px solid ${c}`,
+      color:c, letterSpacing:'0.04em',
+    }}>{level}</span>
+  );
+}
+
+function ActionBadge({action}){
+  const c = ACTION_COLOR[action] || 'var(--dim)';
+  return (
+    <span className="mono" style={{
+      fontSize:10.5, padding:'2px 7px', borderRadius:2, background:'rgba(255,255,255,0.03)',
+      color:c, letterSpacing:'0.04em', border:`1px solid ${c}33`,
+    }}>{action}</span>
+  );
+}
+
+/* ---------- Header ---------- */
+function Header(){
+  const lastRound = DATA.federated_round_history[DATA.federated_round_history.length-1];
+  return (
+    <header style={{
+      borderBottom:'1px solid var(--line)', padding:'18px 32px',
+      display:'flex', alignItems:'center', justifyContent:'space-between',
+      background:'linear-gradient(180deg, rgba(17,24,32,0.9), rgba(17,24,32,0.5))',
+      position:'sticky', top:0, zIndex:10, backdropFilter:'blur(6px)',
+    }}>
+      <div style={{display:'flex', alignItems:'center', gap:14}}>
+        <div style={{
+          width:30,height:30, border:'1px solid var(--signal)', borderRadius:2,
+          display:'flex',alignItems:'center',justifyContent:'center', color:'var(--signal)',
+        }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 6v6c0 5.2 3.6 9.9 9 11 5.4-1.1 9-5.8 9-11V6l-9-4z" stroke="currentColor" strokeWidth="1.6"/>
+            <circle cx="12" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.6"/>
+          </svg>
+        </div>
+        <div>
+          <div className="disp" style={{fontSize:15.5, fontWeight:600, lineHeight:1.1}}>Federated Adaptive Cyber Defense</div>
+          <div className="mono" style={{fontSize:10.5, color:'var(--dim)', marginTop:2}}>Console · dynamic honeypots · privacy-preserving detection</div>
+        </div>
+      </div>
+      <div style={{display:'flex', alignItems:'center', gap:22}}>
+        <div style={{display:'flex',alignItems:'center',gap:7}}>
+          <span className="pulse-dot"></span>
+          <span className="mono" style={{fontSize:11, color:'var(--muted)'}}>3 nodes online</span>
+        </div>
+        <div className="mono" style={{fontSize:11, color:'var(--muted)'}}>
+          global model <span style={{color:'var(--signal)'}}>v{lastRound.model_version}</span>
+        </div>
+        <div className="mono" style={{fontSize:11, color:'var(--muted)'}}>
+          round <span style={{color:'var(--signal)'}}>{lastRound.round_id}</span> / {DATA.federated_round_history.length}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/* ---------- Client node cards ---------- */
+function NodeCard({id, info}){
+  const total = Object.values(info.class_distribution).reduce((a,b)=>a+b,0);
+  const top = Object.entries(info.class_distribution).sort((a,b)=>b[1]-a[1])[0];
+  return (
+    <Panel style={{flex:1, minWidth:220}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
+        <div>
+          <div className="mono" style={{fontSize:10, color:'var(--dim)', marginBottom:3}}>ENTERPRISE NODE</div>
+          <div className="disp" style={{fontSize:16, fontWeight:600}}>{id}</div>
+        </div>
+        <span className="pulse-dot" style={{marginTop:4}}></span>
+      </div>
+      <div style={{marginTop:16, display:'grid', gridTemplateColumns:'1fr 1fr', gap:10}}>
+        <div>
+          <div className="mono" style={{fontSize:9.5, color:'var(--dim)'}}>LOCAL TRAIN</div>
+          <div className="mono" style={{fontSize:15, color:'var(--text)'}}>{info.n_train}</div>
+        </div>
+        <div>
+          <div className="mono" style={{fontSize:9.5, color:'var(--dim)'}}>TEST SET</div>
+          <div className="mono" style={{fontSize:15, color:'var(--text)'}}>{info.n_test}</div>
+        </div>
+      </div>
+      <div style={{marginTop:14}}>
+        <div className="mono" style={{fontSize:9.5, color:'var(--dim)', marginBottom:6}}>LOCAL CLASS MIX ({total} recs)</div>
+        <div style={{display:'flex', height:6, borderRadius:2, overflow:'hidden'}}>
+          {Object.entries(info.class_distribution).map(([cls,n])=>(
+            <div key={cls} title={`${cls}: ${n}`} style={{width:`${(n/total)*100}%`, background:CLASS_COLOR[cls]||'#666'}}/>
+          ))}
+        </div>
+        <div style={{marginTop:8, fontSize:10.5, color:'var(--muted)'}}>
+          emphasis: <span style={{color:CLASS_COLOR[top[0]]}}>{top[0]}</span>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+/* ---------- Federated round accuracy chart (custom SVG) ---------- */
+function RoundChart(){
+  const rounds = DATA.federated_round_history;
+  const w = 640, h = 190, padL=34, padB=24, padT=14, padR=10;
+  const innerW = w-padL-padR, innerH = h-padT-padB;
+  const minY = 0.6, maxY = 1.0;
+  const x = i => padL + (innerW * (i/(rounds.length-1||1)));
+  const y = v => padT + innerH * (1 - (v-minY)/(maxY-minY));
+
+  const globalPts = rounds.map((r,i)=>[x(i), y(r.global_val_accuracy)]);
+  const path = globalPts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+
+  const clientIds = Object.keys(rounds[0].client_val_acc);
+  const clientColors = {'enterprise-A':'#C084FC','enterprise-B':'#5EEAD4','enterprise-C':'#F2A93B'};
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h}>
+      {[0.6,0.7,0.8,0.9,1.0].map(v=>(
+        <g key={v}>
+          <line x1={padL} x2={w-padR} y1={y(v)} y2={y(v)} stroke="var(--line-soft)" strokeWidth="1"/>
+          <text x={4} y={y(v)+3} fontSize="9" fill="var(--dim)" fontFamily="IBM Plex Mono">{Math.round(v*100)}%</text>
+        </g>
+      ))}
+      {clientIds.map(cid=>{
+        const pts = rounds.map((r,i)=>[x(i), y(r.client_val_acc[cid])]);
+        const p = pts.map((pt,i)=>(i===0?'M':'L')+pt[0].toFixed(1)+','+pt[1].toFixed(1)).join(' ');
+        return <path key={cid} d={p} fill="none" stroke={clientColors[cid]} strokeWidth="1.3" strokeDasharray="3 2" opacity="0.65"/>;
+      })}
+      <path d={path} fill="none" stroke="var(--signal)" strokeWidth="2.2"/>
+      {globalPts.map((p,i)=>(
+        <circle key={i} cx={p[0]} cy={p[1]} r="3" fill="var(--void)" stroke="var(--signal)" strokeWidth="1.8"/>
+      ))}
+      {rounds.map((r,i)=>(
+        <text key={i} x={x(i)} y={h-6} fontSize="9" fill="var(--dim)" textAnchor="middle" fontFamily="IBM Plex Mono">R{r.round_id}</text>
+      ))}
+    </svg>
+  );
+}
+
+function FederatedPanel(){
+  const rounds = DATA.federated_round_history;
+  const last = rounds[rounds.length-1];
+  const clientColors = {'enterprise-A':'#C084FC','enterprise-B':'#5EEAD4','enterprise-C':'#F2A93B'};
+  return (
+    <Panel>
+      <SectionLabel tag="FEDAVG · WEIGHTED BY LOCAL SAMPLE COUNT">Federated Training Rounds</SectionLabel>
+      <div style={{display:'flex', gap:28, flexWrap:'wrap'}}>
+        <div style={{flex:'1 1 420px', minWidth:300}}>
+          <RoundChart/>
+          <div style={{display:'flex', gap:16, marginTop:6, flexWrap:'wrap'}}>
+            <LegendDot color="var(--signal)" label="global model" solid/>
+            {Object.keys(last.client_val_acc).map(cid=>(
+              <LegendDot key={cid} color={clientColors[cid]} label={cid}/>
+            ))}
+          </div>
+        </div>
+        <div style={{flex:'0 0 220px', display:'flex', flexDirection:'column', gap:10, justifyContent:'center'}}>
+          <Stat label="Global val. accuracy" value={pct(last.global_val_accuracy)} accent/>
+          <Stat label="Rounds completed" value={rounds.length}/>
+          <Stat label="Model version" value={'v'+last.model_version}/>
+          <Stat label="Centralized baseline (RF)" value={pct(DATA.baseline_centralized_metrics.accuracy)} muted/>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function LegendDot({color,label,solid}){
+  return (
+    <div style={{display:'flex',alignItems:'center',gap:6}}>
+      <div style={{width:14,height:solid?2.2:1.3, background:color, borderStyle: solid? 'solid':'dashed', borderColor:color, borderWidth: solid? 0 : '0 0 1.3px 0'}}></div>
+      <span className="mono" style={{fontSize:10, color:'var(--muted)'}}>{label}</span>
+    </div>
+  );
+}
+
+function Stat({label, value, accent, muted}){
+  return (
+    <div>
+      <div className="mono" style={{fontSize:9.5, color:'var(--dim)'}}>{label.toUpperCase()}</div>
+      <div className="disp" style={{fontSize:19, fontWeight:600, color: accent?'var(--signal)': muted?'var(--muted)':'var(--text)'}}>{value}</div>
+    </div>
+  );
+}
+
+/* ---------- Threat / risk event feed ---------- */
+function EventFeed(){
+  const events = DATA.replayed_events;
+  return (
+    <Panel>
+      <SectionLabel tag={`${events.length} REPLAYED EVENTS`}>Threat Detection &amp; Risk Feed</SectionLabel>
+      <div style={{display:'flex', flexDirection:'column', gap:0, maxHeight:300, overflowY:'auto'}}>
+        {events.map((e,i)=>(
+          <div key={e.event_id} style={{
+            display:'grid', gridTemplateColumns:'70px 100px 1fr 90px 90px 100px',
+            gap:12, alignItems:'center', padding:'10px 4px',
+            borderTop: i>0 ? '1px solid var(--line-soft)':'none', fontSize:12.5,
+          }}>
+            <span className="mono" style={{color:'var(--dim)', fontSize:10.5}}>{fmtTime(e.timestamp)}</span>
+            <span className="mono" style={{color:'var(--muted)', fontSize:10.5}}>{e.client_id.replace('enterprise-','ent-')}</span>
+            <span>
+              <span style={{color:CLASS_COLOR[e.prediction]||'var(--text)', fontWeight:600}}>{e.prediction}</span>
+              <span className="mono" style={{color:'var(--dim)', fontSize:10.5, marginLeft:6}}>conf {pct(e.confidence,0)}</span>
+            </span>
+            <span className="mono" style={{color:'var(--muted)', fontSize:11}}>risk {e.risk_score.toFixed(2)}</span>
+            <RiskBadge level={e.risk_level}/>
+            <ActionBadge action={e.honeypot_action}/>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+/* ---------- Honeypot panel ---------- */
+function HoneypotPanel(){
+  const hps = DATA.honeypots;
+  const telemetry = DATA.honeypot_telemetry;
+  return (
+    <Panel>
+      <SectionLabel tag="ISOLATED LAB SIMULATION">Dynamic Honeypot Layer</SectionLabel>
+      <div style={{display:'flex', gap:10, flexWrap:'wrap', marginBottom:18}}>
+        {hps.map(hp=>(
+          <div key={hp.honeypot_id} style={{
+            border:'1px solid var(--line)', borderRadius:3, padding:'12px 14px', flex:'1 1 200px',
+            background:'var(--panel-2)',
+          }}>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+              <span className="mono" style={{fontSize:11, color:'var(--signal)'}}>{hp.profile}</span>
+              <span className="mono" style={{
+                fontSize:9.5, padding:'1px 6px', borderRadius:2,
+                color: hp.state==='ACTIVE'||hp.state==='ROTATED' ? 'var(--red)' : 'var(--amber)',
+                border:`1px solid ${hp.state==='ACTIVE'||hp.state==='ROTATED' ? 'var(--red)' : 'var(--amber)'}55`,
+              }}>{hp.state}</span>
+            </div>
+            <div className="mono" style={{fontSize:10, color:'var(--muted)', marginTop:6}}>
+              {hp.service} · port {hp.port} · {hp.client_id}
+            </div>
+            <div className="mono" style={{fontSize:10, color:'var(--dim)', marginTop:4}}>
+              {hp.event_count} interaction(s) logged
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mono" style={{fontSize:9.5, color:'var(--dim)', marginBottom:8}}>HONEYPOT TELEMETRY (attacker session stats)</div>
+      <div style={{display:'flex', flexDirection:'column', gap:0}}>
+        {telemetry.map((ev,i)=>(
+          <div key={ev.event_id} style={{
+            display:'grid', gridTemplateColumns:'100px 1fr 90px 110px', gap:12, alignItems:'center',
+            padding:'8px 4px', borderTop: i>0 ? '1px solid var(--line-soft)':'none', fontSize:11.5,
+          }}>
+            <span className="mono" style={{color:'var(--dim)', fontSize:10.5}}>{ev.source_indicator}</span>
+            <span style={{color:'var(--muted)'}}>{ev.event_type.replace('_',' ')} → {ev.targeted_service}</span>
+            <span className="mono" style={{color:'var(--muted)', fontSize:10.5}}>{ev.session_stats.duration_seconds}s</span>
+            <span className="mono" style={{color:'var(--dim)', fontSize:10.5}}>{ev.session_stats.bytes_exchanged} B exchanged</span>
+          </div>
+        ))}
+        {telemetry.length===0 && <div className="mono" style={{fontSize:11, color:'var(--dim)'}}>No interactions captured yet in this run.</div>}
+      </div>
+    </Panel>
+  );
+}
+
+/* ---------- Enrichment comparison ---------- */
+function EnrichmentPanel(){
+  const pre = DATA.pre_enrichment_client_test_metrics;
+  const post = DATA.post_enrichment_client_test_metrics;
+  return (
+    <Panel>
+      <SectionLabel tag="HONEYPOT-DERIVED FEATURES FOLDED INTO LOCAL TRAINING">Feedback Loop: Detection → Deception → Learning</SectionLabel>
+      <div style={{fontSize:11.5, color:'var(--muted)', marginBottom:14, lineHeight:1.6}}>
+        {DATA.enrichment_status.startsWith('ENRICHED')
+          ? <>Honeypot interaction telemetry was converted to feature rows and appended to <span className="mono" style={{color:'var(--signal)'}}>enterprise-A</span>'s local training set (<span className="mono">{DATA.enrichment_status.replace('ENRICHED ','')}</span> records), then one additional federated round was run.</>
+          : <>No eligible honeypot telemetry was available for enrichment in this run.</>}
+      </div>
+      <div style={{display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:14}}>
+        {Object.keys(pre).map(cid=>(
+          <div key={cid} style={{border:'1px solid var(--line-soft)', borderRadius:3, padding:'12px 14px'}}>
+            <div className="mono" style={{fontSize:10, color:'var(--dim)', marginBottom:8}}>{cid.toUpperCase()} · TEST F1</div>
+            <div style={{display:'flex', alignItems:'baseline', gap:8}}>
+              <span className="mono" style={{fontSize:16, color:'var(--muted)'}}>{pct(pre[cid].f1)}</span>
+              <span style={{color:'var(--dim)'}}>→</span>
+              <span className="mono" style={{fontSize:16, color: post[cid].f1>=pre[cid].f1 ? 'var(--green)':'var(--red)'}}>{pct(post[cid].f1)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+/* ---------- Audit log ---------- */
+function AuditPanel(){
+  const log = DATA.audit_log_tail;
+  return (
+    <Panel>
+      <SectionLabel tag="REPRODUCIBILITY · LAST 25 ENTRIES">Audit &amp; Experiment Log</SectionLabel>
+      <div className="mono" style={{fontSize:11, maxHeight:260, overflowY:'auto', lineHeight:1.9}}>
+        {log.map((entry,i)=>(
+          <div key={i} style={{display:'flex', gap:10, color:'var(--muted)', borderTop: i>0?'1px solid var(--line-soft)':'none', padding:'4px 0'}}>
+            <span style={{color:'var(--dim)', minWidth:64}}>{fmtTime(entry.timestamp)}</span>
+            <span style={{color:'var(--signal)', minWidth:110}}>{entry.actor}</span>
+            <span>{entry.action}</span>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+/* ---------- Requirements coverage (first-review status) ---------- */
+const COVERAGE = [
+  {area:'Federated architecture (client/server/FedAvg)', status:'done'},
+  {area:'Non-IID enterprise data partitioning', status:'done'},
+  {area:'Local IDS model + federated aggregation loop', status:'done'},
+  {area:'Update validation, clipping, optional DP noise', status:'done'},
+  {area:'Dynamic honeypot controller + adaptive policy engine', status:'done'},
+  {area:'Honeypot telemetry → local training feedback loop', status:'done'},
+  {area:'Explainable risk scoring engine', status:'done'},
+  {area:'REST API (FastAPI) over every module', status:'done'},
+  {area:'Database schema for all 8 entities', status:'done'},
+  {area:'Unit tests (aggregation, risk, honeypot policy)', status:'done'},
+  {area:'This dashboard (Section 8.9)', status:'done'},
+  {area:'Secure aggregation (crypto-level)', status:'planned'},
+  {area:'Byzantine-robust aggregation research', status:'planned'},
+  {area:'Real Cowrie/Docker honeypot deployment', status:'planned'},
+  {area:'PostgreSQL + auth/TLS for multi-host demo', status:'planned'},
+  {area:'Integration/performance/security test suites', status:'planned'},
+];
+
+function CoveragePanel(){
+  return (
+    <Panel>
+      <SectionLabel tag="FIRST REVIEW · ~30% MILESTONE">Requirement Coverage</SectionLabel>
+      <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'6px 24px'}}>
+        {COVERAGE.map((item,i)=>(
+          <div key={i} style={{display:'flex', alignItems:'center', gap:9, fontSize:12, padding:'4px 0'}}>
+            <span style={{
+              width:7,height:7,borderRadius:'50%', flexShrink:0,
+              background: item.status==='done' ? 'var(--green)' : 'transparent',
+              border: item.status==='done' ? 'none' : '1.3px solid var(--dim)',
+            }}></span>
+            <span style={{color: item.status==='done' ? 'var(--text)' : 'var(--dim)'}}>{item.area}</span>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function Footer(){
+  return (
+    <div style={{padding:'26px 32px 40px', textAlign:'center'}}>
+      <span className="mono" style={{fontSize:10, color:'var(--dim)'}}>
+        seed {DATA.seed} · generated {new Date(DATA.generated_at).toLocaleString()} · synthetic IDS-schema dataset, drop-in replaceable with CICIDS2017 / UNSW-NB15 / TON_IoT
+      </span>
+    </div>
+  );
+}
+
+function App(){
+  return (
+    <div>
+      <Header/>
+      <main style={{maxWidth:1180, margin:'0 auto', padding:'26px 32px', display:'flex', flexDirection:'column', gap:20}}>
+        <div style={{display:'flex', gap:14, flexWrap:'wrap'}}>
+          {Object.entries(DATA.clients).map(([id,info])=>(
+            <NodeCard key={id} id={id} info={info}/>
+          ))}
+        </div>
+        <FederatedPanel/>
+        <div style={{display:'grid', gridTemplateColumns:'1.3fr 1fr', gap:20}}>
+          <EventFeed/>
+          <HoneypotPanel/>
+        </div>
+        <EnrichmentPanel/>
+        <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:20}}>
+          <AuditPanel/>
+          <CoveragePanel/>
+        </div>
+      </main>
+      <Footer/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

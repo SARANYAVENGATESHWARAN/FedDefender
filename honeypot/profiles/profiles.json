@@ -1,0 +1,38 @@
+{
+  "SSH_DECOY": {
+    "service": "SSH", "banner": "OpenSSH_8.2p1 Ubuntu-4", "port": 2222,
+    "trigger_categories": ["BRUTE_FORCE", "PROBE"], "risk_suitability": ["MEDIUM", "HIGH"],
+    "activation_policy": {"prepare_at": "MEDIUM", "activate_at": "HIGH"}, "priority": 1, "enabled": true, "simulated": true,
+    "description": "Emulated SSH login service (lab-only, no real credentials)."
+  },
+  "HTTP_DECOY": {
+    "service": "HTTP", "banner": "Apache/2.4.41 (Ubuntu)", "port": 8080,
+    "trigger_categories": ["WEB_ATTACK", "PROBE"], "risk_suitability": ["MEDIUM", "HIGH"],
+    "activation_policy": {"prepare_at": "MEDIUM", "activate_at": "HIGH"}, "priority": 2, "enabled": true, "simulated": true,
+    "description": "Emulated web application with fake admin login page."
+  },
+  "FTP_DECOY": {
+    "service": "FTP", "banner": "vsFTPd 3.0.3", "port": 2121,
+    "trigger_categories": ["PROBE", "DOS"], "risk_suitability": ["MEDIUM", "HIGH"],
+    "activation_policy": {"prepare_at": "MEDIUM", "activate_at": "HIGH"}, "priority": 3, "enabled": true, "simulated": true,
+    "description": "Emulated FTP service with dummy file listing."
+  },
+  "GENERIC_DECOY": {
+    "service": "GENERIC_TCP", "banner": "unknown-service", "port": 9000,
+    "trigger_categories": ["DOS"], "risk_suitability": ["HIGH"],
+    "activation_policy": {"prepare_at": "MEDIUM", "activate_at": "HIGH"}, "priority": 4, "enabled": true, "simulated": true,
+    "description": "Generic catch-all decoy for unclassified high-risk traffic."
+  },
+  "TELNET_DECOY": {
+    "service": "TELNET", "banner": "Debian GNU/Linux 10 login:", "port": 2323,
+    "trigger_categories": ["BRUTE_FORCE", "PROBE"], "risk_suitability": ["MEDIUM", "HIGH"],
+    "activation_policy": {"prepare_at": "MEDIUM", "activate_at": "HIGH"}, "priority": 5, "enabled": true, "simulated": true,
+    "description": "Emulated telnet login prompt; rotation target for brute-force sources."
+  },
+  "HTTPS_DECOY": {
+    "service": "HTTPS", "banner": "nginx/1.18.0", "port": 8443,
+    "trigger_categories": ["WEB_ATTACK"], "risk_suitability": ["MEDIUM", "HIGH"],
+    "activation_policy": {"prepare_at": "MEDIUM", "activate_at": "HIGH"}, "priority": 6, "enabled": true, "simulated": true,
+    "description": "Emulated HTTPS admin portal; rotation target for web-attack sources."
+  }
+}

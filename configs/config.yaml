@@ -1,0 +1,74 @@
+# FedDefender configuration, loaded by core/settings.py (defaults <- this file <- env vars <- explicit overrides).
+# NOT YET CONSUMED (reserved for later phases): model.type (only 'mlp' exists), api.host/api.port (Phase 8 launch
+# scripts), database.url (Phase 3 persistence). Every other key is read by the code.
+# Override the file path with env var FEDDEFENDER_CONFIG; dataset with FEDDEFENDER_DATASET,
+# FEDDEFENDER_DATASET_PATHS (separated by ; on Windows, : on Linux) and FEDDEFENDER_SEED.
+experiment:
+  seed: 42
+
+dataset:
+  name: synthetic            # synthetic | cicids2017 | unsw_nb15 | ton_iot
+  paths: []                  # CSV files or folders (required for real datasets; never auto-downloaded)
+  synthetic_n_total: 16000
+  max_rows_per_class: 20000  # memory guard for large benchmark CSVs (stratified down-sampling)
+
+partition:
+  mode: non_iid              # non_iid | iid
+  n_per_client: 1000
+  emphasis_share: 0.50       # share of a client's rows from its emphasis attack class(es)
+  benign_share: 0.30         # remaining share = other attack classes
+  val_fraction: 0.15
+  test_fraction: 0.15
+  clients:
+    - {id: enterprise-A, emphasis: [BRUTE_FORCE]}
+    - {id: enterprise-B, emphasis: [WEB_ATTACK]}
+    - {id: enterprise-C, emphasis: [DOS, PROBE]}
+
+preprocessing:
+  federated_scaler: true     # scaler statistics are combined from per-client TRAIN-split stats; no central pass over raw data
+
+model:
+  type: mlp
+  hidden_layers: [32, 16]
+  learning_rate_init: 0.01
+
+federated:
+  epochs_per_round: 3
+  total_rounds: 5
+  min_clients_required: 2    # a round is aborted if fewer valid updates arrive
+  update_clip_norm: 5.0      # L2 clip applied to the UPDATE (delta from the global model)
+  update_max_norm_reject: 50.0
+  dp:
+    mode: "off"              # off | experimental_noise | gaussian
+    noise_multiplier: 1.0    # sigma = noise_multiplier * update_clip_norm
+    delta: 1.0e-5
+
+risk_engine:
+  weights: {confidence: 0.35, frequency: 0.20, severity: 0.30, honeypot_evidence: 0.15}
+  thresholds: {medium: 0.35, high: 0.60}   # score < medium -> LOW, < high -> MEDIUM, else HIGH
+  frequency_cap: 10
+  frequency_window_seconds: 600
+  alert_min_level: HIGH
+  max_events: 5000
+  severity_by_class: {BENIGN: 0.0, PROBE: 0.4, WEB_ATTACK: 0.6, BRUTE_FORCE: 0.7, DOS: 0.9}
+
+honeypot:
+  mode: simulated            # only "simulated" is implemented (safe default, no listeners opened)
+  profiles_path: honeypot/profiles/profiles.json
+  repeated_offender_threshold: 2   # prior honeypot interactions from a source before ROTATE
+  max_rotations: 3
+  idle_ttl_seconds: 3600
+
+feedback:
+  min_confidence: 0.80
+  min_risk_level: MEDIUM
+  require_honeypot_confirmation: true
+  max_enriched_per_client: 500
+  retrain_rounds: 1
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+database:
+  url: "sqlite:///./cyber_defense.db"

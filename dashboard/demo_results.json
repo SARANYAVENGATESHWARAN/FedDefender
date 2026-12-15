@@ -1,0 +1,6877 @@
+{
+  "generated_at": "2026-12-15T04:33:36.957183+00:00",
+  "seed": 42,
+  "dataset_summary": {
+    "total_records": 16000,
+    "class_distribution": {
+      "BENIGN": 8800,
+      "DOS": 2880,
+      "PROBE": 2240,
+      "BRUTE_FORCE": 1280,
+      "WEB_ATTACK": 800
+    },
+    "dataset": "synthetic",
+    "provenance": "SYNTHETIC (generated, not real traffic)"
+  },
+  "clients": {
+    "enterprise-A": {
+      "n_train": 704,
+      "n_val": 150,
+      "n_test": 151,
+      "class_distribution": {
+        "BRUTE_FORCE": 500,
+        "BENIGN": 300,
+        "WEB_ATTACK": 67,
+        "PROBE": 67,
+        "DOS": 67
+      },
+      "status": "SUBMITTED",
+      "n_enriched": 4
+    },
+    "enterprise-B": {
+      "n_train": 700,
+      "n_val": 150,
+      "n_test": 151,
+      "class_distribution": {
+        "WEB_ATTACK": 500,
+        "BENIGN": 300,
+        "DOS": 67,
+        "PROBE": 67,
+        "BRUTE_FORCE": 67
+      },
+      "status": "SUBMITTED",
+      "n_enriched": 0
+    },
+    "enterprise-C": {
+      "n_train": 700,
+      "n_val": 150,
+      "n_test": 150,
+      "class_distribution": {
+        "BENIGN": 300,
+        "DOS": 250,
+        "PROBE": 250,
+        "BRUTE_FORCE": 100,
+        "WEB_ATTACK": 100
+      },
+      "status": "SUBMITTED",
+      "n_enriched": 0
+    }
+  },
+  "baseline_centralized_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": [
+      [
+        135,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        58,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        57,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        101,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        101
+      ]
+    ]
+  },
+  "federated_round_history": [
+    {
+      "round_id": 1,
+      "participants": [
+        "enterprise-A",
+        "enterprise-B",
+        "enterprise-C"
+      ],
+      "model_version": 2,
+      "global_val_accuracy": 0.9266666666666666,
+      "per_client_global": {
+        "enterprise-A": {
+          "val_accuracy": 0.9266666666666666
+        },
+        "enterprise-B": {
+          "val_accuracy": 0.9066666666666666
+        },
+        "enterprise-C": {
+          "val_accuracy": 0.9466666666666667
+        }
+      },
+      "client_reports": {
+        "enterprise-A": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 0.8342857142857143,
+            "precision": 0.7200049835956642,
+            "recall": 0.6219858156028368,
+            "f1": 0.641281389110594,
+            "confusion_matrix": [
+              [
+                175,
+                0,
+                0,
+                35,
+                0
+              ],
+              [
+                3,
+                42,
+                0,
+                2,
+                0
+              ],
+              [
+                22,
+                0,
+                18,
+                7,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                349,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                5,
+                0
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 0.8533333333333334,
+            "precision": 0.7294117647058823,
+            "recall": 0.6533333333333333,
+            "f1": 0.6777777777777778,
+            "confusion_matrix": [
+              [
+                39,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                8,
+                0,
+                2,
+                0
+              ],
+              [
+                3,
+                0,
+                6,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                9,
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.8741721854304636,
+            "precision": 0.9386880856760375,
+            "recall": 0.6666666666666667,
+            "f1": 0.7119614569670063,
+            "confusion_matrix": [
+              [
+                42,
+                0,
+                0,
+                3,
+                0
+              ],
+              [
+                2,
+                6,
+                0,
+                2,
+                0
+              ],
+              [
+                2,
+                0,
+                7,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                8,
+                0,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          "update_norm": 2.8034580414006225,
+          "clipped": false,
+          "train_duration_s": 0.008965800000000357,
+          "payload_bytes": 10280
+        },
+        "enterprise-B": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 0.8328571428571429,
+            "precision": 0.9191169805042056,
+            "recall": 0.6573657548125633,
+            "f1": 0.6936502060598047,
+            "confusion_matrix": [
+              [
+                163,
+                0,
+                0,
+                0,
+                47
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                17,
+                1,
+                17,
+                0,
+                12
+              ],
+              [
+                27,
+                0,
+                0,
+                7,
+                13
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                349
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 0.8133333333333334,
+            "precision": 0.9147786946736683,
+            "recall": 0.6266666666666667,
+            "f1": 0.6572427572427573,
+            "confusion_matrix": [
+              [
+                33,
+                0,
+                0,
+                0,
+                12
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                3,
+                0,
+                1
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                75
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.8079470198675497,
+            "precision": 0.9112669471715755,
+            "recall": 0.5911111111111111,
+            "f1": 0.602059478982556,
+            "confusion_matrix": [
+              [
+                34,
+                0,
+                0,
+                0,
+                11
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                4,
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ]
+          },
+          "update_norm": 2.7649351909915683,
+          "clipped": false,
+          "train_duration_s": 0.009986699999999793,
+          "payload_bytes": 10280
+        },
+        "enterprise-C": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 0.8842857142857142,
+            "precision": 0.9332279962546817,
+            "recall": 0.7761904761904762,
+            "f1": 0.8061615859832457,
+            "confusion_matrix": [
+              [
+                206,
+                1,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                175,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                175,
+                0,
+                0
+              ],
+              [
+                14,
+                16,
+                0,
+                40,
+                0
+              ],
+              [
+                47,
+                0,
+                0,
+                0,
+                23
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 0.8733333333333333,
+            "precision": 0.9303780964797914,
+            "recall": 0.7644444444444445,
+            "f1": 0.7841907215591426,
+            "confusion_matrix": [
+              [
+                43,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                37,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                38,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                0,
+                10,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                0,
+                3
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9133333333333333,
+            "precision": 0.9527665317139,
+            "recall": 0.8266666666666668,
+            "f1": 0.857389669154375,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                37,
+                0,
+                0
+              ],
+              [
+                3,
+                1,
+                0,
+                11,
+                0
+              ],
+              [
+                9,
+                0,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          "update_norm": 2.728280761212705,
+          "clipped": false,
+          "train_duration_s": 0.009177600000000119,
+          "payload_bytes": 10280
+        }
+      },
+      "aggregation_weights": {
+        "enterprise-A": 0.3333333333333333,
+        "enterprise-B": 0.3333333333333333,
+        "enterprise-C": 0.3333333333333333
+      },
+      "weights_sum": 1.0,
+      "rejected": {},
+      "skipped": {},
+      "payload_bytes_up": 30840,
+      "payload_bytes_down": 30840,
+      "train_duration_s": 0.02813010000000027,
+      "aggregation_duration_s": 4.3699999999979866e-05,
+      "round_duration_s": 0.08074450000000022,
+      "privacy": {
+        "mode": "off",
+        "label": "NO_PRIVACY_MECHANISM",
+        "formal_guarantee": false
+      },
+      "timestamp": "2026-12-15T04:33:34.644531+00:00"
+    },
+    {
+      "round_id": 2,
+      "participants": [
+        "enterprise-A",
+        "enterprise-B",
+        "enterprise-C"
+      ],
+      "model_version": 3,
+      "global_val_accuracy": 1.0,
+      "per_client_global": {
+        "enterprise-A": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-B": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-C": {
+          "val_accuracy": 1.0
+        }
+      },
+      "client_reports": {
+        "enterprise-A": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 0.9971428571428571,
+            "precision": 0.9984761904761905,
+            "recall": 0.9947922998986829,
+            "f1": 0.9966109583803064,
+            "confusion_matrix": [
+              [
+                209,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                349,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                46
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9867549668874173,
+            "precision": 0.9929581529581529,
+            "recall": 0.9755555555555556,
+            "f1": 0.9837220502235983,
+            "confusion_matrix": [
+              [
+                44,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "update_norm": 2.4844612294775876,
+          "clipped": false,
+          "train_duration_s": 0.007916600000000162,
+          "payload_bytes": 10280
+        },
+        "enterprise-B": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 0.9957142857142857,
+            "precision": 0.9979002050580998,
+            "recall": 0.9975221721926593,
+            "f1": 0.9977096499943663,
+            "confusion_matrix": [
+              [
+                208,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                47,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                348
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 0.9933333333333333,
+            "precision": 0.9956521739130434,
+            "recall": 0.9800000000000001,
+            "f1": 0.9872758820127242,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                9,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                75
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ]
+          },
+          "update_norm": 2.641303230539286,
+          "clipped": false,
+          "train_duration_s": 0.026787099999999953,
+          "payload_bytes": 10280
+        },
+        "enterprise-C": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 0.9985714285714286,
+            "precision": 0.9990521327014218,
+            "recall": 0.9988571428571429,
+            "f1": 0.9989518747149984,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                175,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                174,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                70,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                70
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                37,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                38,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9866666666666667,
+            "precision": 0.9914893617021278,
+            "recall": 0.9812612612612612,
+            "f1": 0.9860158961615083,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                36,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "update_norm": 2.686678620528121,
+          "clipped": false,
+          "train_duration_s": 0.01396770000000025,
+          "payload_bytes": 10280
+        }
+      },
+      "aggregation_weights": {
+        "enterprise-A": 0.3333333333333333,
+        "enterprise-B": 0.3333333333333333,
+        "enterprise-C": 0.3333333333333333
+      },
+      "weights_sum": 1.0,
+      "rejected": {},
+      "skipped": {},
+      "payload_bytes_up": 30840,
+      "payload_bytes_down": 30840,
+      "train_duration_s": 0.048671400000000364,
+      "aggregation_duration_s": 5.8399999999902974e-05,
+      "round_duration_s": 0.12527339999999976,
+      "privacy": {
+        "mode": "off",
+        "label": "NO_PRIVACY_MECHANISM",
+        "formal_guarantee": false
+      },
+      "timestamp": "2026-12-15T04:33:34.769651+00:00"
+    },
+    {
+      "round_id": 3,
+      "participants": [
+        "enterprise-A",
+        "enterprise-B",
+        "enterprise-C"
+      ],
+      "model_version": 4,
+      "global_val_accuracy": 1.0,
+      "per_client_global": {
+        "enterprise-A": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-B": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-C": {
+          "val_accuracy": 1.0
+        }
+      },
+      "client_reports": {
+        "enterprise-A": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                349,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                47
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9867549668874173,
+            "precision": 0.9929581529581529,
+            "recall": 0.9755555555555556,
+            "f1": 0.9837220502235983,
+            "confusion_matrix": [
+              [
+                44,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "update_norm": 1.7387346644907484,
+          "clipped": false,
+          "train_duration_s": 0.009729000000000099,
+          "payload_bytes": 10280
+        },
+        "enterprise-B": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                47,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                349
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                75
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ]
+          },
+          "update_norm": 1.986727528085011,
+          "clipped": false,
+          "train_duration_s": 0.011844200000000082,
+          "payload_bytes": 10280
+        },
+        "enterprise-C": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                175,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                175,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                70,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                70
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                37,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                38,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9866666666666667,
+            "precision": 0.9914893617021278,
+            "recall": 0.9812612612612612,
+            "f1": 0.9860158961615083,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                36,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "update_norm": 1.8690876153739453,
+          "clipped": false,
+          "train_duration_s": 0.013883100000000148,
+          "payload_bytes": 10280
+        }
+      },
+      "aggregation_weights": {
+        "enterprise-A": 0.3333333333333333,
+        "enterprise-B": 0.3333333333333333,
+        "enterprise-C": 0.3333333333333333
+      },
+      "weights_sum": 1.0,
+      "rejected": {},
+      "skipped": {},
+      "payload_bytes_up": 30840,
+      "payload_bytes_down": 30840,
+      "train_duration_s": 0.03545630000000033,
+      "aggregation_duration_s": 6.10999999999251e-05,
+      "round_duration_s": 0.10098170000000017,
+      "privacy": {
+        "mode": "off",
+        "label": "NO_PRIVACY_MECHANISM",
+        "formal_guarantee": false
+      },
+      "timestamp": "2026-12-15T04:33:34.870787+00:00"
+    },
+    {
+      "round_id": 4,
+      "participants": [
+        "enterprise-A",
+        "enterprise-B",
+        "enterprise-C"
+      ],
+      "model_version": 5,
+      "global_val_accuracy": 1.0,
+      "per_client_global": {
+        "enterprise-A": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-B": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-C": {
+          "val_accuracy": 1.0
+        }
+      },
+      "client_reports": {
+        "enterprise-A": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                349,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                47
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9933774834437086,
+            "precision": 0.9956521739130434,
+            "recall": 0.9800000000000001,
+            "f1": 0.9872758820127242,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "update_norm": 1.3254780500243708,
+          "clipped": false,
+          "train_duration_s": 0.007001900000000116,
+          "payload_bytes": 10280
+        },
+        "enterprise-B": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                47,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                349
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                75
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ]
+          },
+          "update_norm": 1.6333901134345448,
+          "clipped": false,
+          "train_duration_s": 0.006953699999999952,
+          "payload_bytes": 10280
+        },
+        "enterprise-C": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                175,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                175,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                70,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                70
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                37,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                38,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9933333333333333,
+            "precision": 0.9956521739130434,
+            "recall": 0.9866666666666667,
+            "f1": 0.9909056460780599,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                37,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "update_norm": 1.4340661135850372,
+          "clipped": false,
+          "train_duration_s": 0.012588399999999833,
+          "payload_bytes": 10280
+        }
+      },
+      "aggregation_weights": {
+        "enterprise-A": 0.3333333333333333,
+        "enterprise-B": 0.3333333333333333,
+        "enterprise-C": 0.3333333333333333
+      },
+      "weights_sum": 1.0,
+      "rejected": {},
+      "skipped": {},
+      "payload_bytes_up": 30840,
+      "payload_bytes_down": 30840,
+      "train_duration_s": 0.0265439999999999,
+      "aggregation_duration_s": 5.969999999999587e-05,
+      "round_duration_s": 0.08634399999999998,
+      "privacy": {
+        "mode": "off",
+        "label": "NO_PRIVACY_MECHANISM",
+        "formal_guarantee": false
+      },
+      "timestamp": "2026-12-15T04:33:34.957639+00:00"
+    },
+    {
+      "round_id": 5,
+      "participants": [
+        "enterprise-A",
+        "enterprise-B",
+        "enterprise-C"
+      ],
+      "model_version": 6,
+      "global_val_accuracy": 1.0,
+      "per_client_global": {
+        "enterprise-A": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-B": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-C": {
+          "val_accuracy": 1.0
+        }
+      },
+      "client_reports": {
+        "enterprise-A": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                349,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                47
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9933774834437086,
+            "precision": 0.9956521739130434,
+            "recall": 0.9800000000000001,
+            "f1": 0.9872758820127242,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "update_norm": 1.2585127185903708,
+          "clipped": false,
+          "train_duration_s": 0.010855999999999977,
+          "payload_bytes": 10280
+        },
+        "enterprise-B": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                47,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                349
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                75
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ]
+          },
+          "update_norm": 1.4758181745351358,
+          "clipped": false,
+          "train_duration_s": 0.008326600000000184,
+          "payload_bytes": 10280
+        },
+        "enterprise-C": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                175,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                175,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                70,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                70
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                37,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                38,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9933333333333333,
+            "precision": 0.9956521739130434,
+            "recall": 0.9866666666666667,
+            "f1": 0.9909056460780599,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                37,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "update_norm": 1.456966605285628,
+          "clipped": false,
+          "train_duration_s": 0.020610000000000017,
+          "payload_bytes": 10280
+        }
+      },
+      "aggregation_weights": {
+        "enterprise-A": 0.3333333333333333,
+        "enterprise-B": 0.3333333333333333,
+        "enterprise-C": 0.3333333333333333
+      },
+      "weights_sum": 1.0,
+      "rejected": {},
+      "skipped": {},
+      "payload_bytes_up": 30840,
+      "payload_bytes_down": 30840,
+      "train_duration_s": 0.03979260000000018,
+      "aggregation_duration_s": 6.349999999999412e-05,
+      "round_duration_s": 0.1112538999999999,
+      "privacy": {
+        "mode": "off",
+        "label": "NO_PRIVACY_MECHANISM",
+        "formal_guarantee": false
+      },
+      "timestamp": "2026-12-15T04:33:35.068270+00:00"
+    },
+    {
+      "round_id": 6,
+      "participants": [
+        "enterprise-A",
+        "enterprise-B",
+        "enterprise-C"
+      ],
+      "model_version": 7,
+      "global_val_accuracy": 1.0,
+      "per_client_global": {
+        "enterprise-A": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-B": {
+          "val_accuracy": 1.0
+        },
+        "enterprise-C": {
+          "val_accuracy": 1.0
+        }
+      },
+      "client_reports": {
+        "enterprise-A": {
+          "sample_count": 704,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                353,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                47
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 0.9933774834437086,
+            "precision": 0.9956521739130434,
+            "recall": 0.9800000000000001,
+            "f1": 0.9872758820127242,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ]
+          },
+          "update_norm": 1.0478924888621997,
+          "clipped": false,
+          "train_duration_s": 0.008192399999999989,
+          "payload_bytes": 10280
+        },
+        "enterprise-B": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                47,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                47,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                47,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                349
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                75
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ]
+          },
+          "update_norm": 1.2055967284720306,
+          "clipped": false,
+          "train_duration_s": 0.008670299999999909,
+          "payload_bytes": 10280
+        },
+        "enterprise-C": {
+          "sample_count": 700,
+          "train_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                210,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                175,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                175,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                70,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                70
+              ]
+            ]
+          },
+          "val_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                37,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                38,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "test_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                37,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ]
+          },
+          "update_norm": 1.1464567145250157,
+          "clipped": false,
+          "train_duration_s": 0.009693500000000022,
+          "payload_bytes": 10280
+        }
+      },
+      "aggregation_weights": {
+        "enterprise-A": 0.33460076045627374,
+        "enterprise-B": 0.33269961977186313,
+        "enterprise-C": 0.33269961977186313
+      },
+      "weights_sum": 1.0,
+      "rejected": {},
+      "skipped": {},
+      "payload_bytes_up": 30840,
+      "payload_bytes_down": 30840,
+      "train_duration_s": 0.02655619999999992,
+      "aggregation_duration_s": 6.510000000004013e-05,
+      "round_duration_s": 0.0750955000000002,
+      "privacy": {
+        "mode": "off",
+        "label": "NO_PRIVACY_MECHANISM",
+        "formal_guarantee": false
+      },
+      "timestamp": "2026-12-15T04:33:35.189195+00:00"
+    }
+  ],
+  "audit_log": [
+    {
+      "timestamp": "2026-12-15T04:33:34.562913+00:00",
+      "actor": "MODEL_REGISTRY",
+      "action": "INIT_GLOBAL_MODEL",
+      "metadata": {
+        "version": 1,
+        "privacy": "off"
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.587430+00:00",
+      "actor": "enterprise-A",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 1,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 2.8035,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.611538+00:00",
+      "actor": "enterprise-B",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 1,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 2.7649,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.631539+00:00",
+      "actor": "enterprise-C",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 1,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 2.7283,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.644531+00:00",
+      "actor": "SERVER",
+      "action": "PUBLISH_GLOBAL_MODEL",
+      "metadata": {
+        "round": 1,
+        "version": 2,
+        "weights_sum": 1.0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.666064+00:00",
+      "actor": "enterprise-A",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 2,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 2.4845,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.725154+00:00",
+      "actor": "enterprise-B",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 2,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 2.6413,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.755269+00:00",
+      "actor": "enterprise-C",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 2,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 2.6867,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.769651+00:00",
+      "actor": "SERVER",
+      "action": "PUBLISH_GLOBAL_MODEL",
+      "metadata": {
+        "round": 2,
+        "version": 3,
+        "weights_sum": 1.0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.795652+00:00",
+      "actor": "enterprise-A",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 3,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.7387,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.825649+00:00",
+      "actor": "enterprise-B",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 3,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.9867,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.858251+00:00",
+      "actor": "enterprise-C",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 3,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.8691,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.870787+00:00",
+      "actor": "SERVER",
+      "action": "PUBLISH_GLOBAL_MODEL",
+      "metadata": {
+        "round": 3,
+        "version": 4,
+        "weights_sum": 1.0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.889781+00:00",
+      "actor": "enterprise-A",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 4,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.3255,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.912783+00:00",
+      "actor": "enterprise-B",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 4,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.6334,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.942814+00:00",
+      "actor": "enterprise-C",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 4,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.4341,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.957639+00:00",
+      "actor": "SERVER",
+      "action": "PUBLISH_GLOBAL_MODEL",
+      "metadata": {
+        "round": 4,
+        "version": 5,
+        "weights_sum": 1.0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:34.982699+00:00",
+      "actor": "enterprise-A",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 5,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.2585,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.013325+00:00",
+      "actor": "enterprise-B",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 5,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.4758,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.052222+00:00",
+      "actor": "enterprise-C",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 5,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.457,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.068270+00:00",
+      "actor": "SERVER",
+      "action": "PUBLISH_GLOBAL_MODEL",
+      "metadata": {
+        "round": 5,
+        "version": 6,
+        "weights_sum": 1.0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.133650+00:00",
+      "actor": "enterprise-A",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 6,
+        "sample_count": 704,
+        "status": "VALID",
+        "update_norm": 1.0479,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.154665+00:00",
+      "actor": "enterprise-B",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 6,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.2056,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.177192+00:00",
+      "actor": "enterprise-C",
+      "action": "SUBMIT_MODEL_UPDATE",
+      "metadata": {
+        "round": 6,
+        "sample_count": 700,
+        "status": "VALID",
+        "update_norm": 1.1465,
+        "clipped": false,
+        "payload_bytes": 10280,
+        "raw_records_transmitted": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-15T04:33:35.189195+00:00",
+      "actor": "SERVER",
+      "action": "PUBLISH_GLOBAL_MODEL",
+      "metadata": {
+        "round": 6,
+        "version": 7,
+        "weights_sum": 1.0
+      }
+    }
+  ],
+  "pre_enrichment_client_test_metrics": {
+    "enterprise-A": {
+      "accuracy": 0.9933774834437086,
+      "precision": 0.9956521739130434,
+      "recall": 0.9800000000000001,
+      "f1": 0.9872758820127242,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          76,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "enterprise-B": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          76
+        ]
+      ]
+    },
+    "enterprise-C": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          38,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          37,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    }
+  },
+  "post_enrichment_client_test_metrics": {
+    "enterprise-A": {
+      "accuracy": 0.9933774834437086,
+      "precision": 0.9956521739130434,
+      "recall": 0.9800000000000001,
+      "f1": 0.9872758820127242,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          76,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "enterprise-B": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          76
+        ]
+      ]
+    },
+    "enterprise-C": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          38,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          37,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    }
+  },
+  "replayed_events": [
+    {
+      "event_id": "evt-564bb44b",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.071269+00:00",
+      "source_indicator": "198.51.100.23",
+      "prediction": "BRUTE_FORCE",
+      "confidence": 0.999,
+      "is_attack": true,
+      "risk_score": 0.58,
+      "risk_level": "MEDIUM",
+      "risk_factors": {
+        "model_confidence": 0.999,
+        "event_frequency": 0.1,
+        "attack_severity": 0.7,
+        "honeypot_evidence": 0.0,
+        "weights": {
+          "confidence": 0.35,
+          "frequency": 0.2,
+          "severity": 0.3,
+          "honeypot_evidence": 0.15
+        },
+        "contributions": {
+          "confidence": 0.3498,
+          "frequency": 0.02,
+          "severity": 0.21,
+          "honeypot_evidence": 0.0
+        },
+        "raw_total": 0.5798,
+        "risk_score": 0.5798,
+        "risk_level": "MEDIUM",
+        "thresholds": {
+          "medium": 0.35,
+          "high": 0.6
+        },
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.020, severity=0.210, honeypot_evidence=0.000; total 0.580 => MEDIUM [MEDIUM>=0.35, HIGH>=0.6]"
+      },
+      "attack_severity": 0.7,
+      "threat_severity": "MEDIUM",
+      "repeated_suspicious_events": 1,
+      "data_origin": "DATASET_REPLAY",
+      "model_version": 6,
+      "honeypot_action": "PREPARE",
+      "honeypot_event_id": null,
+      "alert_id": null,
+      "inference_ms": 1.201
+    },
+    {
+      "event_id": "evt-fa6df625",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.072271+00:00",
+      "source_indicator": "198.51.100.23",
+      "prediction": "BRUTE_FORCE",
+      "confidence": 1.0,
+      "is_attack": true,
+      "risk_score": 0.6,
+      "risk_level": "MEDIUM",
+      "risk_factors": {
+        "model_confidence": 1.0,
+        "event_frequency": 0.2,
+        "attack_severity": 0.7,
+        "honeypot_evidence": 0.0,
+        "weights": {
+          "confidence": 0.35,
+          "frequency": 0.2,
+          "severity": 0.3,
+          "honeypot_evidence": 0.15
+        },
+        "contributions": {
+          "confidence": 0.35,
+          "frequency": 0.04,
+          "severity": 0.21,
+          "honeypot_evidence": 0.0
+        },
+        "raw_total": 0.6,
+        "risk_score": 0.6,
+        "risk_level": "MEDIUM",
+        "thresholds": {
+          "medium": 0.35,
+          "high": 0.6
+        },
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.040, severity=0.210, honeypot_evidence=0.000; total 0.600 => MEDIUM [MEDIUM>=0.35, HIGH>=0.6]"
+      },
+      "attack_severity": 0.7,
+      "threat_severity": "MEDIUM",
+      "repeated_suspicious_events": 2,
+      "data_origin": "DATASET_REPLAY",
+      "model_version": 6,
+      "honeypot_action": "PREPARE",
+      "honeypot_event_id": null,
+      "alert_id": null,
+      "inference_ms": 0.826
+    },
+    {
+      "event_id": "evt-b0dbec58",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.074271+00:00",
+      "source_indicator": "198.51.100.23",
+      "prediction": "BRUTE_FORCE",
+      "confidence": 1.0,
+      "is_attack": true,
+      "risk_score": 0.62,
+      "risk_level": "HIGH",
+      "risk_factors": {
+        "model_confidence": 1.0,
+        "event_frequency": 0.3,
+        "attack_severity": 0.7,
+        "honeypot_evidence": 0.0,
+        "weights": {
+          "confidence": 0.35,
+          "frequency": 0.2,
+          "severity": 0.3,
+          "honeypot_evidence": 0.15
+        },
+        "contributions": {
+          "confidence": 0.35,
+          "frequency": 0.06,
+          "severity": 0.21,
+          "honeypot_evidence": 0.0
+        },
+        "raw_total": 0.62,
+        "risk_score": 0.62,
+        "risk_level": "HIGH",
+        "thresholds": {
+          "medium": 0.35,
+          "high": 0.6
+        },
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.060, severity=0.210, honeypot_evidence=0.000; total 0.620 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"
+      },
+      "attack_severity": 0.7,
+      "threat_severity": "MEDIUM",
+      "repeated_suspicious_events": 3,
+      "data_origin": "DATASET_REPLAY",
+      "model_version": 6,
+      "honeypot_action": "ACTIVATE",
+      "honeypot_event_id": "ev-b050b17f",
+      "alert_id": "alrt-71b5cf53",
+      "inference_ms": 0.801
+    },
+    {
+      "event_id": "evt-a0dba119",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.075272+00:00",
+      "source_indicator": "198.51.100.23",
+      "prediction": "BRUTE_FORCE",
+      "confidence": 1.0,
+      "is_attack": true,
+      "risk_score": 0.79,
+      "risk_level": "HIGH",
+      "risk_factors": {
+        "model_confidence": 1.0,
+        "event_frequency": 0.4,
+        "attack_severity": 0.7,
+        "honeypot_evidence": 1.0,
+        "weights": {
+          "confidence": 0.35,
+          "frequency": 0.2,
+          "severity": 0.3,
+          "honeypot_evidence": 0.15
+        },
+        "contributions": {
+          "confidence": 0.35,
+          "frequency": 0.08,
+          "severity": 0.21,
+          "honeypot_evidence": 0.15
+        },
+        "raw_total": 0.79,
+        "risk_score": 0.79,
+        "risk_level": "HIGH",
+        "thresholds": {
+          "medium": 0.35,
+          "high": 0.6
+        },
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.080, severity=0.210, honeypot_evidence=0.150; total 0.790 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"
+      },
+      "attack_severity": 0.7,
+      "threat_severity": "MEDIUM",
+      "repeated_suspicious_events": 4,
+      "data_origin": "DATASET_REPLAY",
+      "model_version": 6,
+      "honeypot_action": "ACTIVATE",
+      "honeypot_event_id": "ev-024af4df",
+      "alert_id": "alrt-fa4900fd",
+      "inference_ms": 1.067
+    },
+    {
+      "event_id": "evt-b6b5d416",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.077269+00:00",
+      "source_indicator": "198.51.100.23",
+      "prediction": "BRUTE_FORCE",
+      "confidence": 1.0,
+      "is_attack": true,
+      "risk_score": 0.81,
+      "risk_level": "HIGH",
+      "risk_factors": {
+        "model_confidence": 1.0,
+        "event_frequency": 0.5,
+        "attack_severity": 0.7,
+        "honeypot_evidence": 1.0,
+        "weights": {
+          "confidence": 0.35,
+          "frequency": 0.2,
+          "severity": 0.3,
+          "honeypot_evidence": 0.15
+        },
+        "contributions": {
+          "confidence": 0.35,
+          "frequency": 0.1,
+          "severity": 0.21,
+          "honeypot_evidence": 0.15
+        },
+        "raw_total": 0.81,
+        "risk_score": 0.81,
+        "risk_level": "HIGH",
+        "thresholds": {
+          "medium": 0.35,
+          "high": 0.6
+        },
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.100, severity=0.210, honeypot_evidence=0.150; total 0.810 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"
+      },
+      "attack_severity": 0.7,
+      "threat_severity": "MEDIUM",
+      "repeated_suspicious_events": 5,
+      "data_origin": "DATASET_REPLAY",
+      "model_version": 6,
+      "honeypot_action": "ROTATE",
+      "honeypot_event_id": "ev-aab55d86",
+      "alert_id": "alrt-ed14c28b",
+      "inference_ms": 0.969
+    },
+    {
+      "event_id": "evt-88a1f572",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.079269+00:00",
+      "source_indicator": "198.51.100.23",
+      "prediction": "BRUTE_FORCE",
+      "confidence": 1.0,
+      "is_attack": true,
+      "risk_score": 0.83,
+      "risk_level": "HIGH",
+      "risk_factors": {
+        "model_confidence": 1.0,
+        "event_frequency": 0.6,
+        "attack_severity": 0.7,
+        "honeypot_evidence": 1.0,
+        "weights": {
+          "confidence": 0.35,
+          "frequency": 0.2,
+          "severity": 0.3,
+          "honeypot_evidence": 0.15
+        },
+        "contributions": {
+          "confidence": 0.35,
+          "frequency": 0.12,
+          "severity": 0.21,
+          "honeypot_evidence": 0.15
+        },
+        "raw_total": 0.83,
+        "risk_score": 0.83,
+        "risk_level": "HIGH",
+        "thresholds": {
+          "medium": 0.35,
+          "high": 0.6
+        },
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.120, severity=0.210, honeypot_evidence=0.150; total 0.830 => HIGH [MEDIUM>=0.35, HIGH>=0.6]"
+      },
+      "attack_severity": 0.7,
+      "threat_severity": "MEDIUM",
+      "repeated_suspicious_events": 6,
+      "data_origin": "DATASET_REPLAY",
+      "model_version": 6,
+      "honeypot_action": "ROTATE",
+      "honeypot_event_id": "ev-21a9f473",
+      "alert_id": "alrt-2e4941a2",
+      "inference_ms": 0.972
+    }
+  ],
+  "honeypots": [
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "profile": "SSH_DECOY",
+      "service": "SSH",
+      "port": 2236,
+      "banner": "OpenSSH_8.2p1 Ubuntu-4",
+      "state": "ACTIVE",
+      "created_at": "2026-12-15T04:33:35.071269+00:00",
+      "updated_at": "2026-12-15T04:33:35.079269+00:00",
+      "event_count": 4,
+      "rotation_count": 2,
+      "simulated": true
+    }
+  ],
+  "honeypot_telemetry": [
+    {
+      "event_id": "ev-b050b17f",
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.074271+00:00",
+      "source_indicator": "198.51.100.23",
+      "targeted_service": "SSH",
+      "profile": "SSH_DECOY",
+      "attack_category": "BRUTE_FORCE",
+      "event_type": "BRUTE_FORCE_INTERACTION",
+      "severity": "HIGH",
+      "risk_score": 0.62,
+      "risk_level": "HIGH",
+      "session_stats": {
+        "commands_observed": 2,
+        "duration_seconds": 41.25,
+        "bytes_exchanged": 4667,
+        "login_attempts": 45,
+        "distinct_usernames": 2
+      },
+      "observation_type": "SIMULATED_INTERACTION",
+      "flow_origin": "DATASET_REPLAY",
+      "security_event_id": "evt-b0dbec58",
+      "flow_features": {
+        "flow_duration": -1.764554244157438,
+        "fwd_packets": 0.9776387325404385,
+        "bwd_packets": 0.9797277320984852,
+        "fwd_bytes": -1.4435767428722108,
+        "bwd_bytes": -0.7011917171930583,
+        "packet_rate": 0.1875978440140888,
+        "byte_rate": 0.5778383067353441,
+        "avg_packet_size": -0.5922282589575928,
+        "syn_count": 0.5756492661759172,
+        "rst_count": -1.0368458507522718,
+        "fin_count": 2.442732484115239,
+        "unique_dst_ports": 2.0,
+        "port_entropy": -0.5897633683194154,
+        "protocol_tcp": 1.0,
+        "protocol_udp": 0.0,
+        "error_rate": -1.7498780197855646,
+        "iat_mean": -3.409447731045007,
+        "iat_std": 0.9078166532157247,
+        "conn_repeat_count": 8.340080636738865,
+        "payload_entropy": 1.4694229404352153
+      },
+      "context": {
+        "confidence": 0.999999929301011,
+        "risk_level": "HIGH"
+      }
+    },
+    {
+      "event_id": "ev-024af4df",
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.076274+00:00",
+      "source_indicator": "198.51.100.23",
+      "targeted_service": "SSH",
+      "profile": "SSH_DECOY",
+      "attack_category": "BRUTE_FORCE",
+      "event_type": "BRUTE_FORCE_INTERACTION",
+      "severity": "HIGH",
+      "risk_score": 0.79,
+      "risk_level": "HIGH",
+      "session_stats": {
+        "commands_observed": 1,
+        "duration_seconds": 34.55,
+        "bytes_exchanged": 4664,
+        "login_attempts": 10,
+        "distinct_usernames": 7
+      },
+      "observation_type": "SIMULATED_INTERACTION",
+      "flow_origin": "DATASET_REPLAY",
+      "security_event_id": "evt-a0dba119",
+      "flow_features": {
+        "flow_duration": -0.3581032793734766,
+        "fwd_packets": 0.6289185785385318,
+        "bwd_packets": -1.210998767053932,
+        "fwd_bytes": 0.44504552712145823,
+        "bwd_bytes": -1.7851062210713056,
+        "packet_rate": -0.7158618904594625,
+        "byte_rate": 0.2881595173176355,
+        "avg_packet_size": 0.6334229030989729,
+        "syn_count": 0.7372923539704223,
+        "rst_count": 0.24194375154340356,
+        "fin_count": 3.5902896153630017,
+        "unique_dst_ports": 1.0,
+        "port_entropy": -1.9878103321296767,
+        "protocol_tcp": 0.0,
+        "protocol_udp": 1.0,
+        "error_rate": 1.0826576279175681,
+        "iat_mean": -3.807573453177599,
+        "iat_std": 0.08249462352928386,
+        "conn_repeat_count": 6.993886701178723,
+        "payload_entropy": -0.14568588577467198
+      },
+      "context": {
+        "confidence": 0.9999999729081753,
+        "risk_level": "HIGH"
+      }
+    },
+    {
+      "event_id": "ev-aab55d86",
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.077269+00:00",
+      "source_indicator": "198.51.100.23",
+      "targeted_service": "TELNET",
+      "profile": "TELNET_DECOY",
+      "attack_category": "BRUTE_FORCE",
+      "event_type": "BRUTE_FORCE_INTERACTION",
+      "severity": "HIGH",
+      "risk_score": 0.81,
+      "risk_level": "HIGH",
+      "session_stats": {
+        "commands_observed": 7,
+        "duration_seconds": 21.73,
+        "bytes_exchanged": 1473,
+        "login_attempts": 19,
+        "distinct_usernames": 8
+      },
+      "observation_type": "SIMULATED_INTERACTION",
+      "flow_origin": "DATASET_REPLAY",
+      "security_event_id": "evt-b6b5d416",
+      "flow_features": {
+        "flow_duration": 0.17069620435962668,
+        "fwd_packets": -0.8859759088292477,
+        "bwd_packets": -1.6008873707695135,
+        "fwd_bytes": -3.0356620662581486,
+        "bwd_bytes": 0.7445323725245515,
+        "packet_rate": 0.9525087446729903,
+        "byte_rate": -0.06843601620150451,
+        "avg_packet_size": -0.6028636179065568,
+        "syn_count": -0.5590814761898499,
+        "rst_count": 0.0955523776612732,
+        "fin_count": 1.7233894100272333,
+        "unique_dst_ports": 2.0,
+        "port_entropy": 0.681254040680724,
+        "protocol_tcp": 1.0,
+        "protocol_udp": 0.0,
+        "error_rate": -1.257784993815493,
+        "iat_mean": -1.6204376991084952,
+        "iat_std": -1.1777432782631194,
+        "conn_repeat_count": 8.450145754454564,
+        "payload_entropy": 0.7478748285090775
+      },
+      "context": {
+        "confidence": 0.9998690123543813,
+        "risk_level": "HIGH"
+      }
+    },
+    {
+      "event_id": "ev-21a9f473",
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "timestamp": "2026-12-15T04:33:35.079269+00:00",
+      "source_indicator": "198.51.100.23",
+      "targeted_service": "SSH",
+      "profile": "SSH_DECOY",
+      "attack_category": "BRUTE_FORCE",
+      "event_type": "BRUTE_FORCE_INTERACTION",
+      "severity": "HIGH",
+      "risk_score": 0.83,
+      "risk_level": "HIGH",
+      "session_stats": {
+        "commands_observed": 5,
+        "duration_seconds": 48.81,
+        "bytes_exchanged": 3963,
+        "login_attempts": 53,
+        "distinct_usernames": 6
+      },
+      "observation_type": "SIMULATED_INTERACTION",
+      "flow_origin": "DATASET_REPLAY",
+      "security_event_id": "evt-88a1f572",
+      "flow_features": {
+        "flow_duration": -0.6198684291033943,
+        "fwd_packets": 0.098415278128088,
+        "bwd_packets": -0.45514296553453226,
+        "fwd_bytes": 0.12269750814106335,
+        "bwd_bytes": 1.7188953291213822,
+        "packet_rate": 0.8639234181854558,
+        "byte_rate": -2.846804876373105,
+        "avg_packet_size": 1.0734299490042014,
+        "syn_count": -0.7686476533416219,
+        "rst_count": 0.34215196044842916,
+        "fin_count": 2.283404141952314,
+        "unique_dst_ports": 1.0,
+        "port_entropy": -0.21171249148796953,
+        "protocol_tcp": 0.0,
+        "protocol_udp": 1.0,
+        "error_rate": -1.059472189988983,
+        "iat_mean": -2.9290235656610286,
+        "iat_std": -1.2642865373231613,
+        "conn_repeat_count": 8.570383883362041,
+        "payload_entropy": -0.13033592249851242
+      },
+      "context": {
+        "confidence": 0.9999931933205566,
+        "risk_level": "HIGH"
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "alrt-71b5cf53",
+      "event_id": "evt-b0dbec58",
+      "client_id": "enterprise-A",
+      "level": "HIGH",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "timestamp": "2026-12-15T04:33:35.074271+00:00",
+      "updated_at": "2026-12-15T04:33:35.074271+00:00",
+      "source_indicator": "198.51.100.23",
+      "attack_category": "BRUTE_FORCE",
+      "data_origin": "DATASET_REPLAY",
+      "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.62)",
+      "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.060, severity=0.210, honeypot_evidence=0.000; total 0.620 => HIGH [MEDIUM>=0.35, HIGH>=0.6]",
+      "history": [
+        {
+          "status": "OPEN",
+          "timestamp": "2026-12-15T04:33:35.074271+00:00",
+          "actor": "system"
+        }
+      ]
+    },
+    {
+      "alert_id": "alrt-fa4900fd",
+      "event_id": "evt-a0dba119",
+      "client_id": "enterprise-A",
+      "level": "HIGH",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "timestamp": "2026-12-15T04:33:35.076274+00:00",
+      "updated_at": "2026-12-15T04:33:35.076274+00:00",
+      "source_indicator": "198.51.100.23",
+      "attack_category": "BRUTE_FORCE",
+      "data_origin": "DATASET_REPLAY",
+      "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.79)",
+      "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.080, severity=0.210, honeypot_evidence=0.150; total 0.790 => HIGH [MEDIUM>=0.35, HIGH>=0.6]",
+      "history": [
+        {
+          "status": "OPEN",
+          "timestamp": "2026-12-15T04:33:35.076274+00:00",
+          "actor": "system"
+        }
+      ]
+    },
+    {
+      "alert_id": "alrt-ed14c28b",
+      "event_id": "evt-b6b5d416",
+      "client_id": "enterprise-A",
+      "level": "HIGH",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "timestamp": "2026-12-15T04:33:35.077269+00:00",
+      "updated_at": "2026-12-15T04:33:35.077269+00:00",
+      "source_indicator": "198.51.100.23",
+      "attack_category": "BRUTE_FORCE",
+      "data_origin": "DATASET_REPLAY",
+      "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.81)",
+      "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.100, severity=0.210, honeypot_evidence=0.150; total 0.810 => HIGH [MEDIUM>=0.35, HIGH>=0.6]",
+      "history": [
+        {
+          "status": "OPEN",
+          "timestamp": "2026-12-15T04:33:35.077269+00:00",
+          "actor": "system"
+        }
+      ]
+    },
+    {
+      "alert_id": "alrt-2e4941a2",
+      "event_id": "evt-88a1f572",
+      "client_id": "enterprise-A",
+      "level": "HIGH",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "timestamp": "2026-12-15T04:33:35.079269+00:00",
+      "updated_at": "2026-12-15T04:33:35.079269+00:00",
+      "source_indicator": "198.51.100.23",
+      "attack_category": "BRUTE_FORCE",
+      "data_origin": "DATASET_REPLAY",
+      "message": "BRUTE_FORCE detected from 198.51.100.23 (confidence=1.00, risk=0.83)",
+      "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.120, severity=0.210, honeypot_evidence=0.150; total 0.830 => HIGH [MEDIUM>=0.35, HIGH>=0.6]",
+      "history": [
+        {
+          "status": "OPEN",
+          "timestamp": "2026-12-15T04:33:35.079269+00:00",
+          "actor": "system"
+        }
+      ]
+    }
+  ],
+  "attack_classes": [
+    "BENIGN",
+    "DOS",
+    "PROBE",
+    "BRUTE_FORCE",
+    "WEB_ATTACK"
+  ],
+  "enrichment_status": "ENRICHED 700 -> 704 (enterprise-A); ledger=4 accepted/0 rejected",
+  "model_registry_history": [
+    {
+      "version": 1,
+      "created_at": "2026-12-15T04:33:34.562913+00:00",
+      "metrics": {},
+      "round_id": 0
+    },
+    {
+      "version": 2,
+      "created_at": "2026-12-15T04:33:34.644531+00:00",
+      "metrics": {
+        "global_val_accuracy": 0.9266666666666666
+      },
+      "round_id": 1
+    },
+    {
+      "version": 3,
+      "created_at": "2026-12-15T04:33:34.769651+00:00",
+      "metrics": {
+        "global_val_accuracy": 1.0
+      },
+      "round_id": 2
+    },
+    {
+      "version": 4,
+      "created_at": "2026-12-15T04:33:34.870787+00:00",
+      "metrics": {
+        "global_val_accuracy": 1.0
+      },
+      "round_id": 3
+    },
+    {
+      "version": 5,
+      "created_at": "2026-12-15T04:33:34.957639+00:00",
+      "metrics": {
+        "global_val_accuracy": 1.0
+      },
+      "round_id": 4
+    },
+    {
+      "version": 6,
+      "created_at": "2026-12-15T04:33:35.068270+00:00",
+      "metrics": {
+        "global_val_accuracy": 1.0
+      },
+      "round_id": 5
+    },
+    {
+      "version": 7,
+      "created_at": "2026-12-15T04:33:35.189195+00:00",
+      "metrics": {
+        "global_val_accuracy": 1.0
+      },
+      "round_id": 6
+    }
+  ],
+  "workflow_steps": [
+    {
+      "step": 1,
+      "name": "Load selected dataset",
+      "status": "OK",
+      "details": {
+        "dataset": "synthetic",
+        "provenance": "SYNTHETIC (generated, not real traffic)",
+        "records": 16000
+      }
+    },
+    {
+      "step": 2,
+      "name": "Validate dataset",
+      "status": "OK",
+      "details": {
+        "classes": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "DOS",
+          "PROBE",
+          "WEB_ATTACK"
+        ],
+        "duplicates_removed": 0,
+        "unmapped_excluded": 0
+      }
+    },
+    {
+      "step": 3,
+      "name": "Preprocess data",
+      "status": "OK",
+      "details": {
+        "n_model_features": 20,
+        "scaler": {
+          "scaler": {
+            "n_samples": 2100,
+            "n_features": 20
+          },
+          "scaler_payload_bytes": 984,
+          "federated_scaler": true
+        }
+      }
+    },
+    {
+      "step": 4,
+      "name": "Create enterprise clients",
+      "status": "OK",
+      "details": {
+        "clients": [
+          "enterprise-A",
+          "enterprise-B",
+          "enterprise-C"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "name": "Partition non-IID data",
+      "status": "OK",
+      "details": {
+        "report": {
+          "enterprise-A": {
+            "BRUTE_FORCE": 500,
+            "BENIGN": 300,
+            "WEB_ATTACK": 67,
+            "PROBE": 67,
+            "DOS": 67
+          },
+          "enterprise-B": {
+            "WEB_ATTACK": 500,
+            "BENIGN": 300,
+            "DOS": 67,
+            "PROBE": 67,
+            "BRUTE_FORCE": 67
+          },
+          "enterprise-C": {
+            "BENIGN": 300,
+            "DOS": 250,
+            "PROBE": 250,
+            "BRUTE_FORCE": 100,
+            "WEB_ATTACK": 100
+          }
+        }
+      }
+    },
+    {
+      "step": 6,
+      "name": "Train local MLP models",
+      "status": "OK",
+      "details": {
+        "per_client": {
+          "enterprise-A": 0.010855999999999977,
+          "enterprise-B": 0.008326600000000184,
+          "enterprise-C": 0.020610000000000017
+        }
+      }
+    },
+    {
+      "step": 7,
+      "name": "Submit model updates",
+      "status": "OK",
+      "details": {
+        "rounds": 5,
+        "payload_bytes_up": 154200
+      }
+    },
+    {
+      "step": 8,
+      "name": "Validate updates",
+      "status": "OK",
+      "details": {
+        "rejected": [],
+        "clipped": []
+      }
+    },
+    {
+      "step": 9,
+      "name": "Aggregate with FedAvg",
+      "status": "OK",
+      "details": {
+        "weights_sum": 1.0,
+        "weights": {
+          "enterprise-A": 0.3333333333333333,
+          "enterprise-B": 0.3333333333333333,
+          "enterprise-C": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "step": 10,
+      "name": "Publish global model",
+      "status": "OK",
+      "details": {
+        "version_before": 1,
+        "version_after": 6,
+        "val_accuracy": 1.0
+      }
+    },
+    {
+      "step": 11,
+      "name": "Receive network-flow record",
+      "status": "OK",
+      "details": {
+        "client": "enterprise-A",
+        "source": "198.51.100.23",
+        "n_records": 6,
+        "origin": "DATASET_REPLAY (held-out test rows)"
+      }
+    },
+    {
+      "step": 12,
+      "name": "Perform intrusion detection",
+      "status": "OK",
+      "details": {
+        "model_version": 6,
+        "inference_ms": 1.201
+      }
+    },
+    {
+      "step": 13,
+      "name": "Predict attack category",
+      "status": "OK",
+      "details": {
+        "predictions": [
+          "BRUTE_FORCE",
+          "BRUTE_FORCE",
+          "BRUTE_FORCE",
+          "BRUTE_FORCE",
+          "BRUTE_FORCE",
+          "BRUTE_FORCE"
+        ],
+        "matches_ground_truth": "6/6"
+      }
+    },
+    {
+      "step": 14,
+      "name": "Calculate threat risk",
+      "status": "OK",
+      "details": {
+        "scores": [
+          0.58,
+          0.6,
+          0.62,
+          0.79,
+          0.81,
+          0.83
+        ],
+        "levels": [
+          "MEDIUM",
+          "MEDIUM",
+          "HIGH",
+          "HIGH",
+          "HIGH",
+          "HIGH"
+        ],
+        "explanation": "BRUTE_FORCE (confidence 1.00) -> confidence=0.350, frequency=0.020, severity=0.210, honeypot_evidence=0.000; total 0.580 => MEDIUM [MEDIUM>=0.35, HIGH>=0.6]"
+      }
+    },
+    {
+      "step": 15,
+      "name": "Generate security events",
+      "status": "OK",
+      "details": {
+        "event_ids": [
+          "evt-564bb44b",
+          "evt-fa6df625",
+          "evt-b0dbec58",
+          "evt-a0dba119",
+          "evt-b6b5d416",
+          "evt-88a1f572"
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "name": "Generate alerts when required",
+      "status": "OK",
+      "details": {
+        "alerts": [
+          "alrt-71b5cf53",
+          "alrt-fa4900fd",
+          "alrt-ed14c28b",
+          "alrt-2e4941a2"
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "name": "Select honeypot policy",
+      "status": "OK",
+      "details": {
+        "actions": [
+          "PREPARE",
+          "PREPARE",
+          "ACTIVATE",
+          "ACTIVATE",
+          "ROTATE",
+          "ROTATE"
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "name": "Prepare or activate honeypot",
+      "status": "OK",
+      "details": {
+        "by_state": {
+          "ACTIVE": 1
+        },
+        "transitions": [
+          [
+            null,
+            "PREPARED"
+          ],
+          [
+            "PREPARED",
+            "ACTIVE"
+          ],
+          [
+            "ACTIVE",
+            "ROTATED"
+          ],
+          [
+            "ROTATED",
+            "ACTIVE"
+          ],
+          [
+            "ACTIVE",
+            "ROTATED"
+          ],
+          [
+            "ROTATED",
+            "ACTIVE"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 19,
+      "name": "Simulate interaction / rotation",
+      "status": "OK",
+      "details": {
+        "rotations": [
+          {
+            "honeypot_id": "hp-e3153d75",
+            "client_id": "enterprise-A",
+            "from": {
+              "profile": "SSH_DECOY",
+              "port": 2222,
+              "banner": "OpenSSH_8.2p1 Ubuntu-4"
+            },
+            "to": {
+              "profile": "TELNET_DECOY",
+              "port": 2350,
+              "banner": "Debian GNU/Linux 10 login:"
+            },
+            "reason": "repeated source: rotate to alternate profile",
+            "trigger_event_id": "evt-b6b5d416",
+            "timestamp": "2026-12-15T04:33:35.077269+00:00"
+          },
+          {
+            "honeypot_id": "hp-e3153d75",
+            "client_id": "enterprise-A",
+            "from": {
+              "profile": "TELNET_DECOY",
+              "port": 2350,
+              "banner": "Debian GNU/Linux 10 login:"
+            },
+            "to": {
+              "profile": "SSH_DECOY",
+              "port": 2236,
+              "banner": "OpenSSH_8.2p1 Ubuntu-4"
+            },
+            "reason": "repeated source: rotate to alternate profile",
+            "trigger_event_id": "evt-88a1f572",
+            "timestamp": "2026-12-15T04:33:35.079269+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": 20,
+      "name": "Collect telemetry",
+      "status": "OK",
+      "details": {
+        "telemetry_events": 4,
+        "observation_type": "SIMULATED_INTERACTION"
+      }
+    },
+    {
+      "step": 21,
+      "name": "Extract eligible features",
+      "status": "OK",
+      "details": {
+        "eligible": 4,
+        "rejected": {}
+      }
+    },
+    {
+      "step": 22,
+      "name": "Enrich local dataset",
+      "status": "OK",
+      "details": {
+        "client": "enterprise-A",
+        "n_train_before": 700,
+        "n_train_after": 704
+      }
+    },
+    {
+      "step": 23,
+      "name": "Perform another federated round",
+      "status": "OK",
+      "details": {
+        "round_id": 6,
+        "participants": [
+          "enterprise-A",
+          "enterprise-B",
+          "enterprise-C"
+        ]
+      }
+    },
+    {
+      "step": 24,
+      "name": "Publish new global model",
+      "status": "OK",
+      "details": {
+        "version_before": 6,
+        "version_after": 7
+      }
+    },
+    {
+      "step": 25,
+      "name": "Record workflow results",
+      "status": "OK",
+      "details": {
+        "events": 6,
+        "alerts": 4,
+        "enrichment": {
+          "accepted": 4,
+          "rejected": 0,
+          "rejected_by_reason": {},
+          "by_client": {
+            "enterprise-A": 4,
+            "enterprise-B": 0,
+            "enterprise-C": 0
+          }
+        }
+      }
+    }
+  ],
+  "evaluation": {
+    "pooled_test": {
+      "n_samples": 452,
+      "accuracy": 0.9977876106194691,
+      "precision": 0.9985294117647058,
+      "recall": 0.9964912280701753,
+      "f1": 0.9974920811155015,
+      "weighted": {
+        "precision": 0.9978038781884435,
+        "recall": 0.9977876106194691,
+        "f1": 0.9977819031851529
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.9926470588235294,
+          "recall": 1.0,
+          "f1": 0.996309963099631,
+          "support": 135
+        },
+        "DOS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 58
+        },
+        "PROBE": {
+          "precision": 1.0,
+          "recall": 0.9824561403508771,
+          "f1": 0.9911504424778761,
+          "support": 57
+        },
+        "BRUTE_FORCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 101
+        },
+        "WEB_ATTACK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 101
+        }
+      },
+      "confusion_matrix": [
+        [
+          135,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          58,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          101,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          101
+        ]
+      ],
+      "class_names": [
+        "BENIGN",
+        "DOS",
+        "PROBE",
+        "BRUTE_FORCE",
+        "WEB_ATTACK"
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.993     1.000     0.996       135\n         DOS      1.000     1.000     1.000        58\n       PROBE      1.000     0.982     0.991        57\n BRUTE_FORCE      1.000     1.000     1.000       101\n  WEB_ATTACK      1.000     1.000     1.000       101\n\n    accuracy                          0.998       452\n   macro avg      0.999     0.996     0.997       452\nweighted avg      0.998     0.998     0.998       452\n"
+    },
+    "per_client": {
+      "enterprise-A": {
+        "n_samples": 151,
+        "accuracy": 0.9933774834437086,
+        "precision": 0.9956521739130434,
+        "recall": 0.9800000000000001,
+        "f1": 0.9872758820127242,
+        "weighted": {
+          "precision": 0.9935214511949323,
+          "recall": 0.9933774834437086,
+          "f1": 0.9932395941458334
+        },
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1": 0.989010989010989,
+            "support": 45
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "PROBE": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315,
+            "support": 10
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 76
+          },
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          }
+        },
+        "confusion_matrix": [
+          [
+            45,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            76,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            10
+          ]
+        ],
+        "class_names": [
+          "BENIGN",
+          "DOS",
+          "PROBE",
+          "BRUTE_FORCE",
+          "WEB_ATTACK"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.978     1.000     0.989        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     0.900     0.947        10\n BRUTE_FORCE      1.000     1.000     1.000        76\n  WEB_ATTACK      1.000     1.000     1.000        10\n\n    accuracy                          0.993       151\n   macro avg      0.996     0.980     0.987       151\nweighted avg      0.994     0.993     0.993       151\n"
+      },
+      "enterprise-B": {
+        "n_samples": 151,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "per_class": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 45
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "PROBE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            45,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            76
+          ]
+        ],
+        "class_names": [
+          "BENIGN",
+          "DOS",
+          "PROBE",
+          "BRUTE_FORCE",
+          "WEB_ATTACK"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        10\n  WEB_ATTACK      1.000     1.000     1.000        76\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+      },
+      "enterprise-C": {
+        "n_samples": 150,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "per_class": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 45
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 38
+          },
+          "PROBE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 37
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          },
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          }
+        },
+        "confusion_matrix": [
+          [
+            45,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            38,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            37,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            15
+          ]
+        ],
+        "class_names": [
+          "BENIGN",
+          "DOS",
+          "PROBE",
+          "BRUTE_FORCE",
+          "WEB_ATTACK"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        38\n       PROBE      1.000     1.000     1.000        37\n BRUTE_FORCE      1.000     1.000     1.000        15\n  WEB_ATTACK      1.000     1.000     1.000        15\n\n    accuracy                          1.000       150\n   macro avg      1.000     1.000     1.000       150\nweighted avg      1.000     1.000     1.000       150\n"
+      }
+    },
+    "model_version": 7,
+    "dataset": "SYNTHETIC (generated, not real traffic)"
+  },
+  "comparison": {
+    "dataset": "synthetic",
+    "rounds": 5,
+    "epochs_per_round": 3,
+    "seed": 42,
+    "n_pooled_test": 452,
+    "n_clients": 3,
+    "local_only": {
+      "enterprise-A": {
+        "pooled_test": {
+          "n_samples": 452,
+          "accuracy": 0.9911504424778761,
+          "precision": 0.9936402399364024,
+          "recall": 0.9895207766390672,
+          "f1": 0.9915071969381813,
+          "weighted": {
+            "precision": 0.9912473354434468,
+            "recall": 0.9911504424778761,
+            "f1": 0.9911434706626013
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9781021897810219,
+              "recall": 0.9925925925925926,
+              "f1": 0.9852941176470589,
+              "support": 135
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 58
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 0.9649122807017544,
+              "f1": 0.9821428571428571,
+              "support": 57
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9900990099009901,
+              "recall": 0.9900990099009901,
+              "f1": 0.9900990099009901,
+              "support": 101
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 101
+            }
+          },
+          "confusion_matrix": [
+            [
+              134,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              55,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              101
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.978     0.993     0.985       135\n         DOS      1.000     1.000     1.000        58\n       PROBE      1.000     0.965     0.982        57\n BRUTE_FORCE      0.990     0.990     0.990       101\n  WEB_ATTACK      1.000     1.000     1.000       101\n\n    accuracy                          0.991       452\n   macro avg      0.994     0.990     0.992       452\nweighted avg      0.991     0.991     0.991       452\n"
+        },
+        "per_client_test": {
+          "enterprise-A": {
+            "n_samples": 151,
+            "accuracy": 0.9867549668874173,
+            "precision": 0.9929581529581529,
+            "recall": 0.9755555555555556,
+            "f1": 0.9837220502235983,
+            "weighted": {
+              "precision": 0.9868409735959406,
+              "recall": 0.9867549668874173,
+              "f1": 0.9866023323469042
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 0.9777777777777777,
+                "recall": 0.9777777777777777,
+                "f1": 0.9777777777777777,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526315,
+                "support": 10
+              },
+              "BRUTE_FORCE": {
+                "precision": 0.987012987012987,
+                "recall": 1.0,
+                "f1": 0.9934640522875817,
+                "support": 76
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                44,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.978     0.978     0.978        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     0.900     0.947        10\n BRUTE_FORCE      0.987     1.000     0.993        76\n  WEB_ATTACK      1.000     1.000     1.000        10\n\n    accuracy                          0.987       151\n   macro avg      0.993     0.976     0.984       151\nweighted avg      0.987     0.987     0.987       151\n"
+          },
+          "enterprise-B": {
+            "n_samples": 151,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "weighted": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "BRUTE_FORCE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 76
+              }
+            },
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        10\n  WEB_ATTACK      1.000     1.000     1.000        76\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+          },
+          "enterprise-C": {
+            "n_samples": 150,
+            "accuracy": 0.9866666666666667,
+            "precision": 0.9914893617021278,
+            "recall": 0.9812612612612612,
+            "f1": 0.9860158961615083,
+            "weighted": {
+              "precision": 0.9872340425531915,
+              "recall": 0.9866666666666667,
+              "f1": 0.9866509895737063
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 0.9574468085106383,
+                "recall": 1.0,
+                "f1": 0.9782608695652174,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 38
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 0.972972972972973,
+                "f1": 0.9863013698630136,
+                "support": 37
+              },
+              "BRUTE_FORCE": {
+                "precision": 1.0,
+                "recall": 0.9333333333333333,
+                "f1": 0.9655172413793104,
+                "support": 15
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 15
+              }
+            },
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                36,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.957     1.000     0.978        45\n         DOS      1.000     1.000     1.000        38\n       PROBE      1.000     0.973     0.986        37\n BRUTE_FORCE      1.000     0.933     0.966        15\n  WEB_ATTACK      1.000     1.000     1.000        15\n\n    accuracy                          0.987       150\n   macro avg      0.991     0.981     0.986       150\nweighted avg      0.987     0.987     0.987       150\n"
+          }
+        },
+        "training_duration_s": 0.0498634,
+        "communication_payload_bytes": 0,
+        "n_train": 704
+      },
+      "enterprise-B": {
+        "pooled_test": {
+          "n_samples": 452,
+          "accuracy": 0.9933628318584071,
+          "precision": 0.9950980392156863,
+          "recall": 0.9915009746588694,
+          "f1": 0.9932293276134733,
+          "weighted": {
+            "precision": 0.9934170570883222,
+            "recall": 0.9933628318584071,
+            "f1": 0.9933410198377889
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9852941176470589,
+              "recall": 0.9925925925925926,
+              "f1": 0.988929889298893,
+              "support": 135
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 58
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 0.9649122807017544,
+              "f1": 0.9821428571428571,
+              "support": 57
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9901960784313726,
+              "recall": 1.0,
+              "f1": 0.9950738916256158,
+              "support": 101
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 101
+            }
+          },
+          "confusion_matrix": [
+            [
+              134,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              55,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              101,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              101
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.985     0.993     0.989       135\n         DOS      1.000     1.000     1.000        58\n       PROBE      1.000     0.965     0.982        57\n BRUTE_FORCE      0.990     1.000     0.995       101\n  WEB_ATTACK      1.000     1.000     1.000       101\n\n    accuracy                          0.993       452\n   macro avg      0.995     0.992     0.993       452\nweighted avg      0.993     0.993     0.993       452\n"
+        },
+        "per_client_test": {
+          "enterprise-A": {
+            "n_samples": 151,
+            "accuracy": 0.9867549668874173,
+            "precision": 0.9929581529581529,
+            "recall": 0.9755555555555556,
+            "f1": 0.9837220502235983,
+            "weighted": {
+              "precision": 0.9868409735959406,
+              "recall": 0.9867549668874173,
+              "f1": 0.9866023323469042
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 0.9777777777777777,
+                "recall": 0.9777777777777777,
+                "f1": 0.9777777777777777,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526315,
+                "support": 10
+              },
+              "BRUTE_FORCE": {
+                "precision": 0.987012987012987,
+                "recall": 1.0,
+                "f1": 0.9934640522875817,
+                "support": 76
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                44,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                76,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.978     0.978     0.978        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     0.900     0.947        10\n BRUTE_FORCE      0.987     1.000     0.993        76\n  WEB_ATTACK      1.000     1.000     1.000        10\n\n    accuracy                          0.987       151\n   macro avg      0.993     0.976     0.984       151\nweighted avg      0.987     0.987     0.987       151\n"
+          },
+          "enterprise-B": {
+            "n_samples": 151,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "weighted": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "BRUTE_FORCE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 76
+              }
+            },
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        10\n  WEB_ATTACK      1.000     1.000     1.000        76\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+          },
+          "enterprise-C": {
+            "n_samples": 150,
+            "accuracy": 0.9933333333333333,
+            "precision": 0.9956521739130434,
+            "recall": 0.9945945945945945,
+            "f1": 0.9950624717748007,
+            "weighted": {
+              "precision": 0.9934782608695653,
+              "recall": 0.9933333333333333,
+              "f1": 0.9933243012695069
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 0.9782608695652174,
+                "recall": 1.0,
+                "f1": 0.989010989010989,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 38
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 0.972972972972973,
+                "f1": 0.9863013698630136,
+                "support": 37
+              },
+              "BRUTE_FORCE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 15
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 15
+              }
+            },
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                15
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.978     1.000     0.989        45\n         DOS      1.000     1.000     1.000        38\n       PROBE      1.000     0.973     0.986        37\n BRUTE_FORCE      1.000     1.000     1.000        15\n  WEB_ATTACK      1.000     1.000     1.000        15\n\n    accuracy                          0.993       150\n   macro avg      0.996     0.995     0.995       150\nweighted avg      0.993     0.993     0.993       150\n"
+          }
+        },
+        "training_duration_s": 0.0610233,
+        "communication_payload_bytes": 0,
+        "n_train": 700
+      },
+      "enterprise-C": {
+        "pooled_test": {
+          "n_samples": 452,
+          "accuracy": 0.9889380530973452,
+          "precision": 0.9922028985507246,
+          "recall": 0.989069152529288,
+          "f1": 0.9905869853300839,
+          "weighted": {
+            "precision": 0.9891083108888034,
+            "recall": 0.9889380530973452,
+            "f1": 0.9889670298671576
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9710144927536232,
+              "recall": 0.9925925925925926,
+              "f1": 0.9816849816849816,
+              "support": 135
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 58
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 0.9824561403508771,
+              "f1": 0.9911504424778761,
+              "support": 57
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.99,
+              "recall": 0.9801980198019802,
+              "f1": 0.9850746268656716,
+              "support": 101
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.9900990099009901,
+              "f1": 0.9950248756218906,
+              "support": 101
+            }
+          },
+          "confusion_matrix": [
+            [
+              134,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              56,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              99,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              100
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.971     0.993     0.982       135\n         DOS      1.000     1.000     1.000        58\n       PROBE      1.000     0.982     0.991        57\n BRUTE_FORCE      0.990     0.980     0.985       101\n  WEB_ATTACK      1.000     0.990     0.995       101\n\n    accuracy                          0.989       452\n   macro avg      0.992     0.989     0.991       452\nweighted avg      0.989     0.989     0.989       452\n"
+        },
+        "per_client_test": {
+          "enterprise-A": {
+            "n_samples": 151,
+            "accuracy": 0.9801324503311258,
+            "precision": 0.9886727688787186,
+            "recall": 0.9729239766081872,
+            "f1": 0.9802486986697513,
+            "weighted": {
+              "precision": 0.9804203858335733,
+              "recall": 0.9801324503311258,
+              "f1": 0.9800673359404625
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 0.9565217391304348,
+                "recall": 0.9777777777777777,
+                "f1": 0.967032967032967,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526315,
+                "support": 10
+              },
+              "BRUTE_FORCE": {
+                "precision": 0.9868421052631579,
+                "recall": 0.9868421052631579,
+                "f1": 0.9868421052631579,
+                "support": 76
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                44,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                10
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.957     0.978     0.967        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     0.900     0.947        10\n BRUTE_FORCE      0.987     0.987     0.987        76\n  WEB_ATTACK      1.000     1.000     1.000        10\n\n    accuracy                          0.980       151\n   macro avg      0.989     0.973     0.980       151\nweighted avg      0.980     0.980     0.980       151\n"
+          },
+          "enterprise-B": {
+            "n_samples": 151,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "weighted": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "BRUTE_FORCE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 10
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 76
+              }
+            },
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                76
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        10\n  WEB_ATTACK      1.000     1.000     1.000        76\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+          },
+          "enterprise-C": {
+            "n_samples": 150,
+            "accuracy": 0.9866666666666667,
+            "precision": 0.9914893617021278,
+            "recall": 0.9733333333333334,
+            "f1": 0.9818590704647676,
+            "weighted": {
+              "precision": 0.9872340425531915,
+              "recall": 0.9866666666666667,
+              "f1": 0.9865817091454272
+            },
+            "per_class": {
+              "BENIGN": {
+                "precision": 0.9574468085106383,
+                "recall": 1.0,
+                "f1": 0.9782608695652174,
+                "support": 45
+              },
+              "DOS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 38
+              },
+              "PROBE": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 37
+              },
+              "BRUTE_FORCE": {
+                "precision": 1.0,
+                "recall": 0.9333333333333333,
+                "f1": 0.9655172413793104,
+                "support": 15
+              },
+              "WEB_ATTACK": {
+                "precision": 1.0,
+                "recall": 0.9333333333333333,
+                "f1": 0.9655172413793104,
+                "support": 15
+              }
+            },
+            "confusion_matrix": [
+              [
+                45,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                37,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                14
+              ]
+            ],
+            "class_names": [
+              "BENIGN",
+              "DOS",
+              "PROBE",
+              "BRUTE_FORCE",
+              "WEB_ATTACK"
+            ],
+            "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.957     1.000     0.978        45\n         DOS      1.000     1.000     1.000        38\n       PROBE      1.000     1.000     1.000        37\n BRUTE_FORCE      1.000     0.933     0.966        15\n  WEB_ATTACK      1.000     0.933     0.966        15\n\n    accuracy                          0.987       150\n   macro avg      0.991     0.973     0.982       150\nweighted avg      0.987     0.987     0.987       150\n"
+          }
+        },
+        "training_duration_s": 0.042211,
+        "communication_payload_bytes": 0,
+        "n_train": 700
+      }
+    },
+    "centralized_rf": {
+      "pooled_test": {
+        "n_samples": 452,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "per_class": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 135
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 58
+          },
+          "PROBE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 57
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 101
+          },
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 101
+          }
+        },
+        "confusion_matrix": [
+          [
+            135,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            101,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            101
+          ]
+        ],
+        "class_names": [
+          "BENIGN",
+          "DOS",
+          "PROBE",
+          "BRUTE_FORCE",
+          "WEB_ATTACK"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000       135\n         DOS      1.000     1.000     1.000        58\n       PROBE      1.000     1.000     1.000        57\n BRUTE_FORCE      1.000     1.000     1.000       101\n  WEB_ATTACK      1.000     1.000     1.000       101\n\n    accuracy                          1.000       452\n   macro avg      1.000     1.000     1.000       452\nweighted avg      1.000     1.000     1.000       452\n"
+      },
+      "per_client_test": {
+        "enterprise-A": {
+          "n_samples": 151,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "weighted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 45
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              76,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        76\n  WEB_ATTACK      1.000     1.000     1.000        10\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+        },
+        "enterprise-B": {
+          "n_samples": 151,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "weighted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 45
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              76
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        10\n  WEB_ATTACK      1.000     1.000     1.000        76\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+        },
+        "enterprise-C": {
+          "n_samples": 150,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "weighted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 45
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 38
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 37
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              38,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              37,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        38\n       PROBE      1.000     1.000     1.000        37\n BRUTE_FORCE      1.000     1.000     1.000        15\n  WEB_ATTACK      1.000     1.000     1.000        15\n\n    accuracy                          1.000       150\n   macro avg      1.000     1.000     1.000       150\nweighted avg      1.000     1.000     1.000       150\n"
+        }
+      },
+      "training_duration_s": 0.5941295000000002,
+      "raw_data_centralized_bytes": 185152,
+      "n_train": 2104
+    },
+    "federated": {
+      "pooled_test": {
+        "n_samples": 452,
+        "accuracy": 0.9977876106194691,
+        "precision": 0.9985294117647058,
+        "recall": 0.9964912280701753,
+        "f1": 0.9974920811155015,
+        "weighted": {
+          "precision": 0.9978038781884435,
+          "recall": 0.9977876106194691,
+          "f1": 0.9977819031851529
+        },
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.9926470588235294,
+            "recall": 1.0,
+            "f1": 0.996309963099631,
+            "support": 135
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 58
+          },
+          "PROBE": {
+            "precision": 1.0,
+            "recall": 0.9824561403508771,
+            "f1": 0.9911504424778761,
+            "support": 57
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 101
+          },
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 101
+          }
+        },
+        "confusion_matrix": [
+          [
+            135,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            56,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            101,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            101
+          ]
+        ],
+        "class_names": [
+          "BENIGN",
+          "DOS",
+          "PROBE",
+          "BRUTE_FORCE",
+          "WEB_ATTACK"
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.993     1.000     0.996       135\n         DOS      1.000     1.000     1.000        58\n       PROBE      1.000     0.982     0.991        57\n BRUTE_FORCE      1.000     1.000     1.000       101\n  WEB_ATTACK      1.000     1.000     1.000       101\n\n    accuracy                          0.998       452\n   macro avg      0.999     0.996     0.997       452\nweighted avg      0.998     0.998     0.998       452\n"
+      },
+      "per_client_test": {
+        "enterprise-A": {
+          "n_samples": 151,
+          "accuracy": 0.9933774834437086,
+          "precision": 0.9956521739130434,
+          "recall": 0.9800000000000001,
+          "f1": 0.9872758820127242,
+          "weighted": {
+            "precision": 0.9935214511949323,
+            "recall": 0.9933774834437086,
+            "f1": 0.9932395941458334
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9782608695652174,
+              "recall": 1.0,
+              "f1": 0.989010989010989,
+              "support": 45
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9473684210526315,
+              "support": 10
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              76,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      0.978     1.000     0.989        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     0.900     0.947        10\n BRUTE_FORCE      1.000     1.000     1.000        76\n  WEB_ATTACK      1.000     1.000     1.000        10\n\n    accuracy                          0.993       151\n   macro avg      0.996     0.980     0.987       151\nweighted avg      0.994     0.993     0.993       151\n"
+        },
+        "enterprise-B": {
+          "n_samples": 151,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "weighted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 45
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              76
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        10\n       PROBE      1.000     1.000     1.000        10\n BRUTE_FORCE      1.000     1.000     1.000        10\n  WEB_ATTACK      1.000     1.000     1.000        76\n\n    accuracy                          1.000       151\n   macro avg      1.000     1.000     1.000       151\nweighted avg      1.000     1.000     1.000       151\n"
+        },
+        "enterprise-C": {
+          "n_samples": 150,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "weighted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 45
+            },
+            "DOS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 38
+            },
+            "PROBE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 37
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              38,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              37,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "class_names": [
+            "BENIGN",
+            "DOS",
+            "PROBE",
+            "BRUTE_FORCE",
+            "WEB_ATTACK"
+          ],
+          "classification_report": "              precision    recall  f1-score   support\n\n      BENIGN      1.000     1.000     1.000        45\n         DOS      1.000     1.000     1.000        38\n       PROBE      1.000     1.000     1.000        37\n BRUTE_FORCE      1.000     1.000     1.000        15\n  WEB_ATTACK      1.000     1.000     1.000        15\n\n    accuracy                          1.000       150\n   macro avg      1.000     1.000     1.000       150\nweighted avg      1.000     1.000     1.000       150\n"
+        }
+      },
+      "training_duration_s": 0.5242717999999997,
+      "rounds_completed": 5,
+      "participating_clients": 3,
+      "communication_payload_bytes": 308400,
+      "raw_records_transmitted": 0,
+      "round_accuracy": [
+        0.9266666666666666,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "privacy": {
+    "mode": "off",
+    "label": "NO_PRIVACY_MECHANISM",
+    "formal_guarantee": false
+  },
+  "honeypot_transitions": [
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from_state": null,
+      "to_state": "PREPARED",
+      "reason": "policy: risk MEDIUM or higher",
+      "trigger_event_id": "evt-564bb44b",
+      "timestamp": "2026-12-15T04:33:35.071269+00:00"
+    },
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from_state": "PREPARED",
+      "to_state": "ACTIVE",
+      "reason": "policy: risk HIGH",
+      "trigger_event_id": "evt-b0dbec58",
+      "timestamp": "2026-12-15T04:33:35.074271+00:00"
+    },
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from_state": "ACTIVE",
+      "to_state": "ROTATED",
+      "reason": "repeated source: rotate to alternate profile",
+      "trigger_event_id": "evt-b6b5d416",
+      "timestamp": "2026-12-15T04:33:35.077269+00:00"
+    },
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from_state": "ROTATED",
+      "to_state": "ACTIVE",
+      "reason": "rotation complete",
+      "trigger_event_id": "evt-b6b5d416",
+      "timestamp": "2026-12-15T04:33:35.077269+00:00"
+    },
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from_state": "ACTIVE",
+      "to_state": "ROTATED",
+      "reason": "repeated source: rotate to alternate profile",
+      "trigger_event_id": "evt-88a1f572",
+      "timestamp": "2026-12-15T04:33:35.079269+00:00"
+    },
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from_state": "ROTATED",
+      "to_state": "ACTIVE",
+      "reason": "rotation complete",
+      "trigger_event_id": "evt-88a1f572",
+      "timestamp": "2026-12-15T04:33:35.079269+00:00"
+    }
+  ],
+  "honeypot_rotations": [
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from": {
+        "profile": "SSH_DECOY",
+        "port": 2222,
+        "banner": "OpenSSH_8.2p1 Ubuntu-4"
+      },
+      "to": {
+        "profile": "TELNET_DECOY",
+        "port": 2350,
+        "banner": "Debian GNU/Linux 10 login:"
+      },
+      "reason": "repeated source: rotate to alternate profile",
+      "trigger_event_id": "evt-b6b5d416",
+      "timestamp": "2026-12-15T04:33:35.077269+00:00"
+    },
+    {
+      "honeypot_id": "hp-e3153d75",
+      "client_id": "enterprise-A",
+      "from": {
+        "profile": "TELNET_DECOY",
+        "port": 2350,
+        "banner": "Debian GNU/Linux 10 login:"
+      },
+      "to": {
+        "profile": "SSH_DECOY",
+        "port": 2236,
+        "banner": "OpenSSH_8.2p1 Ubuntu-4"
+      },
+      "reason": "repeated source: rotate to alternate profile",
+      "trigger_event_id": "evt-88a1f572",
+      "timestamp": "2026-12-15T04:33:35.079269+00:00"
+    }
+  ],
+  "enrichment_ledger": [
+    {
+      "enrichment_id": "enr-0d4a6c62",
+      "timestamp": "2026-12-15T04:33:35.112651+00:00",
+      "client_id": "enterprise-A",
+      "telemetry_event_id": "ev-b050b17f",
+      "security_event_id": "evt-b0dbec58",
+      "label": "BRUTE_FORCE",
+      "status": "ACCEPTED",
+      "reason": "ENRICHED",
+      "sample_hash": "23942ca8cf9479c161eb",
+      "n_train_after": 701,
+      "flow_origin": "DATASET_REPLAY",
+      "confirmation_type": "SIMULATED_INTERACTION"
+    },
+    {
+      "enrichment_id": "enr-eaa8583d",
+      "timestamp": "2026-12-15T04:33:35.112651+00:00",
+      "client_id": "enterprise-A",
+      "telemetry_event_id": "ev-024af4df",
+      "security_event_id": "evt-a0dba119",
+      "label": "BRUTE_FORCE",
+      "status": "ACCEPTED",
+      "reason": "ENRICHED",
+      "sample_hash": "550172ffb570700549c4",
+      "n_train_after": 702,
+      "flow_origin": "DATASET_REPLAY",
+      "confirmation_type": "SIMULATED_INTERACTION"
+    },
+    {
+      "enrichment_id": "enr-d3c803d5",
+      "timestamp": "2026-12-15T04:33:35.113662+00:00",
+      "client_id": "enterprise-A",
+      "telemetry_event_id": "ev-aab55d86",
+      "security_event_id": "evt-b6b5d416",
+      "label": "BRUTE_FORCE",
+      "status": "ACCEPTED",
+      "reason": "ENRICHED",
+      "sample_hash": "2cba35136c469a5200b1",
+      "n_train_after": 703,
+      "flow_origin": "DATASET_REPLAY",
+      "confirmation_type": "SIMULATED_INTERACTION"
+    },
+    {
+      "enrichment_id": "enr-2cb85bbb",
+      "timestamp": "2026-12-15T04:33:35.113662+00:00",
+      "client_id": "enterprise-A",
+      "telemetry_event_id": "ev-21a9f473",
+      "security_event_id": "evt-88a1f572",
+      "label": "BRUTE_FORCE",
+      "status": "ACCEPTED",
+      "reason": "ENRICHED",
+      "sample_hash": "b219b7dac03d0293bd1d",
+      "n_train_after": 704,
+      "flow_origin": "DATASET_REPLAY",
+      "confirmation_type": "SIMULATED_INTERACTION"
+    }
+  ],
+  "partition_report": {
+    "mode": "non_iid",
+    "seed": 42,
+    "available_classes": [
+      "BENIGN",
+      "BRUTE_FORCE",
+      "DOS",
+      "PROBE",
+      "WEB_ATTACK"
+    ],
+    "clients": {
+      "enterprise-A": {
+        "emphasis": [
+          "BRUTE_FORCE"
+        ],
+        "requested_total": 1000,
+        "actual_total": 1001,
+        "requested_per_class": {
+          "BRUTE_FORCE": 500,
+          "BENIGN": 300,
+          "DOS": 67,
+          "PROBE": 67,
+          "WEB_ATTACK": 67
+        },
+        "actual_per_class": {
+          "BRUTE_FORCE": 500,
+          "BENIGN": 300,
+          "WEB_ATTACK": 67,
+          "PROBE": 67,
+          "DOS": 67
+        },
+        "shortfall": {},
+        "notes": []
+      },
+      "enterprise-B": {
+        "emphasis": [
+          "WEB_ATTACK"
+        ],
+        "requested_total": 1000,
+        "actual_total": 1001,
+        "requested_per_class": {
+          "WEB_ATTACK": 500,
+          "BENIGN": 300,
+          "BRUTE_FORCE": 67,
+          "DOS": 67,
+          "PROBE": 67
+        },
+        "actual_per_class": {
+          "WEB_ATTACK": 500,
+          "BENIGN": 300,
+          "DOS": 67,
+          "PROBE": 67,
+          "BRUTE_FORCE": 67
+        },
+        "shortfall": {},
+        "notes": []
+      },
+      "enterprise-C": {
+        "emphasis": [
+          "DOS",
+          "PROBE"
+        ],
+        "requested_total": 1000,
+        "actual_total": 1000,
+        "requested_per_class": {
+          "DOS": 250,
+          "PROBE": 250,
+          "BENIGN": 300,
+          "BRUTE_FORCE": 100,
+          "WEB_ATTACK": 100
+        },
+        "actual_per_class": {
+          "BENIGN": 300,
+          "DOS": 250,
+          "PROBE": 250,
+          "BRUTE_FORCE": 100,
+          "WEB_ATTACK": 100
+        },
+        "shortfall": {},
+        "notes": []
+      }
+    }
+  },
+  "performance": {
+    "dataset_load_s": 0.030223200000000006,
+    "preprocess_s": 0.012806299999999826,
+    "federated_training_s_total": 0.5798229000000004,
+    "mean_inference_ms": 0.7989693333333332,
+    "records_scored": 300,
+    "samples_processed_training": 2104,
+    "round_payload_up_bytes": 30840,
+    "round_payload_down_bytes": 30840,
+    "mean_aggregation_s": 5.858333333330634e-05,
+    "total_demo_s": 2.4558054000000005
+  },
+  "data_origin_note": "Flows are DATASET_REPLAY of held-out rows; honeypot interactions are SIMULATED. No real network traffic was observed."
+}

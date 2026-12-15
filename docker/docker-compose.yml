@@ -1,0 +1,44 @@
+version: "3.9"
+
+# Lab-only orchestration (Section 10.3 Safety Controls): the honeypot
+# service is placed on an isolated internal network with no route to
+# the api/db network, and has no external egress.
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./cyber_defense.db
+    networks:
+      - backend
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    networks:
+      - backend
+
+  honeypot-lab:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.honeypot
+    networks:
+      - honeypot_isolated
+    # NOTE: no external egress; internal_only network below.
+    restart: "no"
+
+networks:
+  backend:
+    driver: bridge
+  honeypot_isolated:
+    driver: bridge
+    internal: true   # no external egress from honeypot lab network
